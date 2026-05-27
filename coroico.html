@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Teleférico La Paz - Mi Teleférico</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div id="mi-encabezado"></div>
+
+  <script>
+    fetch('header.html')
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById('mi-encabezado').innerHTML = data;
+      });
+  </script>
+
+   <section class="hero-teleferico" id="inicio">
+        
+        <div class="hero-texto">
+            <h1>Mi Teleférico: La Paz desde las alturas</h1>
+            <p>"Surca los cielos y descubre la ciudad desde una perspectiva única"</p>
+        </div>
+    </section>
+
+  <section class="lugares-slider" id="lugares">
+    <h2>Destinos destacados</h2>
+    <div class="slider-contenedor">
+        <button class="flecha izquierda" onclick="moverTarjeta(-1)">&#10094;</button>
+
+        <div class="tarjetas-slider" id="contenedorTarjetas">
+            <div class="tarjeta">
+                <a href="#p1"> <img src="imagenes/imagenes_teleferico/teleferico_rojo.jpg" alt="Línea Roja"> </a>
+                <h3>Línea Roja</h3>
+                <p>La primera línea, conecta el centro con El Alto</p>
+            </div>
+            <div class="tarjeta">
+               <a href="#p2">  <img src="imagenes/imagenes_teleferico/teleferico_vista.jpg" alt="Vistas aéreas"></a>
+                <h3>Vistas Panorámicas</h3>
+                <p>Observa la ciudad como nunca antes desde las cabinas</p>
+            </div>
+            <div class="tarjeta">
+               <a href="#p3">  <img src="imagenes/imagenes_teleferico/teleferico_linea.jpg" alt="Líneas del teleférico"></a>
+                <h3>Red de Líneas</h3>
+                <p>10 líneas que conectan toda la ciudad</p>
+            </div>
+             <div class="tarjeta">
+                <a href="#p4"> <img src="imagenes/imagenes_teleferico/teleferico_noche.jpg" alt="Teleférico de noche"></a>
+                <h3>Teleférico Nocturno</h3>
+                <p>La ciudad iluminada desde las alturas</p>
+            </div>
+        </div>
+
+
+        <button class="flecha derecha" onclick="moverTarjeta(1)">&#10095;</button>
+    </div>
+    
+<section class="descripcion-coroico">
+  <div class="icono-titulo">
+
+    <h3>Mi Teleférico</h3>
+  </div>
+  <p>
+    Inaugurado en 2014, Mi Teleférico es el sistema de transporte por cable más grande del mundo. Con 10 líneas y más de 30 kilómetros de recorrido, conecta La Paz con El Alto y otros municipios, ofreciendo vistas espectaculares de la cuenca paceña. Más que un medio de transporte, es una atracción turística imperdible que te muestra la ciudad desde una perspectiva aérea inigualable.
+  </p>
+</section>
+<section class="revista" id="actividades">
+    <h2>¿Qué hacer en MI TELEFÉRICO?</h2>
+
+    <div class="bloque">
+
+    <div class="img-contenedor">
+    <a href="https://www.instagram.com/explore/locations/1027614814/mi-teleferico/" target="_blank">
+        <div class="img-hover">
+            <img src="imagenes/imagenes_teleferico/teleferico_rojo.jpg" alt="Línea Roja">
+            <div class="overlay">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram" class="icono-hover">
+            </div>
+        </div>
+    </a>
+</div>
+        <div class="texto">
+            <h3 id="p1"> Línea Roja</h3>
+            <p>Fue la primera línea inaugurada y conecta la Estación Central (centro de La Paz) con la ciudad de El Alto. El recorrido dura aproximadamente 10 minutos y ofrece vistas impresionantes del contraste entre la zona urbana y el altiplano.
+
+Recorrido: Estación Central - El Alto (3.9 km).
+
+Duración: 10 minutos.
+
+Frecuencia: cada 12 segundos.
+
+Capacidad: 3.000 pasajeros por hora por sentido.</p>
+        </div>
+    </div>
+</section>
+    <div class="bloque inverso">
+           <div class="img-contenedor">
+    <a href="https://www.instagram.com/explore/locations/1027614814/mi-teleferico/" target="_blank">
+        <div class="img-hover">
+            <img src="imagenes/imagenes_teleferico/teleferico_vista.jpg" alt="Vistas panorámicas">
+            <div class="overlay">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram" class="icono-hover">
+            </div>
+        </div>
+    </a>
+</div>
+        <div class="texto">
+            <h3 id="p2"> Vistas Panorámicas</h3>
+            <p>El teleférico ofrece las mejores vistas aéreas de La Paz. Desde las cabinas puedes ver:
+
+El centro histórico con sus edificios coloniales.
+
+El imponente Illimani al fondo.
+
+El altiplano y la ciudad de El Alto.
+
+El cañón urbano de La Paz con sus calles empinadas.
+
+Recomendación: Viajar en horas de luz natural para apreciar el paisaje.
+
+Ideal para fotógrafos y amantes de los paisajes urbanos.</p>
+        </div>
+    </div>
+    
+
+  <section class="revista" id="actividades">
+  
+    <div class="bloque">
+         <div class="img-contenedor">
+    <a href="https://www.instagram.com/miteleferico/" target="_blank">
+        <div class="img-hover">
+            <img src="imagenes/imagenes_teleferico/teleferico_linea.jpg" alt="Red de líneas">
+            <div class="overlay">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram" class="icono-hover">
+            </div>
+        </div>
+    </a>
+</div>
+        <div class="texto">
+            <h3 id="p3"> Red de Líneas</h3>
+            <p>Actualmente Mi Teleférico cuenta con 10 líneas operativas: Roja, Amarilla, Verde, Azul, Naranja, Blanca, Celeste, Morada, Café y Plateada. Cada línea tiene un color distintivo y conecta diferentes zonas de la ciudad.
+
+La red completa supera los 30 km de extensión.
+
+Es el sistema de teleférico más grande del mundo.
+
+Puedes hacer transbordos entre líneas de forma sencilla.
+
+El precio del pasaje es accesible para turistas.</p>
+        </div>
+    </div>
+    </section>
+
+        <div class="bloque inverso">
+         <div class="img-contenedor">
+    <a href="https://www.instagram.com/miteleferico/" target="_blank">
+        <div class="img-hover">
+            <img src="imagenes/imagenes_teleferico/teleferico_noche.jpg" alt="Teleférico nocturno">
+            <div class="overlay">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram" class="icono-hover">
+            </div>
+        </div>
+    </a>
+</div>
+        <div class="texto">
+            <h3 id="p4"> Teleférico Nocturno</h3>
+            <p>El teleférico opera hasta las 23:00 horas, lo que permite disfrutar de la ciudad iluminada desde las alturas. El espectáculo de luces de La Paz vista desde el cielo es simplemente mágico.
+
+Las líneas Roja y Amarilla ofrecen las mejores vistas nocturnas.
+
+Recomendado para una cita romántica o sesión de fotos nocturna.
+
+La temperatura en las cabinas es confortable.
+
+Una experiencia única que no te puedes perder.</p>
+        </div>
+    </div>
+
+    <div class="bloque">
+        <img src="" alt="">
+        <div class="texto">
+            <h3></h3>
+            <p></p>
+        </div>
+    </div>
+</section>
+
+
+
+<section class="info-horizontal" id="informacion">
+    <h2>Todo lo que debes saber</h2>
+    <div class="info-filas">
+        <div class="info-item">
+            <h3>¿Cómo usar el Teleférico?</h3>
+            <p>Las estaciones están distribuidas por toda la ciudad. La Estación Central (Línea Roja) está en el centro histórico.
+
+Compra tu tarjeta en cualquier estación.
+
+El pasaje cuesta Bs. 3 por viaje.
+
+Horario: 6:00 a 23:00 (lunes a domingo).
+
+Acepta pago en efectivo y tarjeta.</p>
+        </div>
+        <div class="info-item">
+            <h3>Líneas turísticas</h3>
+            <p>Línea Roja: Centro - El Alto (vistas urbanas).
+
+Línea Amarilla: Sopocachi - Centro.
+
+Línea Verde: Sur - Centro.
+
+Línea Azul: conecta con el aeropuerto.
+
+Recomendación: hacer el recorrido completo de una línea para apreciar toda la ciudad.</p>
+        </div>
+        <div class="info-item">
+            <h3>Recomendaciones</h3>
+            <p>Viajar en horas de luz para mejores vistas.
+
+Llevar cámara fotográfica.
+
+Evitar horas pico (7:00-9:00 y 17:00-19:00).
+
+Usar ropa cómoda.
+
+El teleférico es seguro y accesible para todas las edades.
+
+Ideal para turistas que quieren ver La Paz desde el cielo.</p>
+        </div>
+    </div>
+</section>
+
+
+
+<div id="mi-footer"></div>
+
+<script>
+  fetch('footer.html')
+    .then(res => res.text())
+    .then(data => {
+      document.getElementById('mi-footer').innerHTML = data;
+    });
+</script>
+
+<script async src="//www.instagram.com/embed.js"></script>
+
+
+<script>
+let desplazamientoTarjeta = 0;
+const contenedorTarjetas = document.getElementById('contenedorTarjetas');
+
+function moverTarjeta(direccion) {
+    const ancho = contenedorTarjetas.querySelector('.tarjeta').offsetWidth + 20;
+    desplazamientoTarjeta += direccion * ancho;
+
+    const maxScroll = contenedorTarjetas.scrollWidth - contenedorTarjetas.clientWidth;
+    if (desplazamientoTarjeta < 0) desplazamientoTarjeta = 0;
+    if (desplazamientoTarjeta > maxScroll) desplazamientoTarjeta = maxScroll;
+
+    contenedorTarjetas.scrollTo({
+        left: desplazamientoTarjeta,
+        behavior: 'smooth'
+    });
+}
+</script>
+
+
+
+</body>
+</html>

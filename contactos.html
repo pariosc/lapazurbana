@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contacto - LaPazUrbanaTravel</title>
+  <link rel="stylesheet" href="fondo.css" />
+  <!--bootstrap-->
+  
+</head>
+
+<body>
+  <div id="mi-encabezado"></div>
+
+  <script>
+    fetch('header.html')
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById('mi-encabezado').innerHTML = data;
+      });
+  </script>
+  <div class="sec-1">
+    <img src="imagenes/imagenes_centro/centro2.jpeg" width="220px" alt="Centro de La Paz" />
+    <img src="imagenes/imagenes index/killikilli.jpg" width="220px" alt="Mirador Killi Killi" />
+    <img src="imagenes/imagenes_centro/teleferico 1.jpg" width="220px" alt="Teleférico" />
+    <img src="imagenes/imagenes_centro/plaza murillo.jpg" width="220px" alt="Plaza Murillo" />
+    <img src="imagenes/valle de luna.jpg" width="220px" alt="Valle de la Luna" />
+    <img src="imagenes/valle de la luna noche.jpg" width="220px" alt="Valle de la Luna noche" />
+  </div>
+
+
+
+  <h1 style="text-align: center;">LLENA EL FORMULARIO</h1>
+
+  <form action="#" method="POST">
+  <label for="nombre">Nombre</label>
+  <input id="nombre" name="nombre" type="text" placeholder="Ingrese su nombre" required />
+
+  <label for="telefono">Teléfono</label>
+  <input id="telefono" name="telefono" type="tel" placeholder="Ingrese su número de teléfono" pattern="[0-9]+" required />
+
+  <label for="email">Correo electrónico</label>
+  <input id="email" name="email" type="email" placeholder="Ingrese su correo electrónico" required />
+
+  <label for="destino">Destino deseado</label>
+  <select id="destino" name="destino" required>
+    <option value="" disabled selected>Seleccione un destino</option>
+    <option value="centro_historico">Centro Histórico + Killi Killi</option>
+    <option value="teleferico">Teleférico + San Francisco</option>
+    <option value="valle_de_la_luna">Valle de la Luna</option>
+  </select>
+
+  <label for="mensaje">Mensaje</label>
+  <textarea id="mensaje" name="mensaje" rows="5" placeholder="Ingrese un mensaje opcional..."></textarea>
+
+  <input type="submit" value="Reservar" />
+</form>
+
+ <div class="sec-2">
+  <div class="contacto-redes">
+    <h2>REALIZA TU RESERVA PARA TU VIAJE</h2>
+    <h2>Contacto para consultas</h2>
+
+    <div class="iconos-redes">
+      <a href="https://wa.me/59174267707" target="_blank" title="Escríbenos por WhatsApp">
+        <img src="imagenes/whatsapp.png" alt="WhatsApp" />
+      </a>
+
+      <a href="https://www.facebook.com/updsLPZ" target="_blank" title="Visítanos en Facebook">
+        <img src="imagenes/Facebook1.png" alt="Facebook" />
+      </a>
+
+      <a href="https://www.instagram.com" target="_blank" title="Síguenos en Instagram">
+        <img src="imagenes/Instagram.png" alt="Instagram" />
+      </a>
+
+      <a href="https://www.tiktok.com" target="_blank" title="Míranos en TikTok">
+        <img src="imagenes/Tiktok.png" alt="TikTok" />
+      </a>
+    </div>
+  </div>
+
+</div>
+    <div style="text-align: right;">
+      <iframe 
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3827.255841158133!2d-68.12513439999999!3d-16.5036489!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x915f2066540d5ceb%3A0x643721d1c13d4b2c!2sUniversidad%20Privada%20Domingo%20Savio!5e0!3m2!1ses-419!2sbo!4v1720118410432!5m2!1ses-419!2sbo" 
+  width="400" 
+  height="250" 
+  style="border:0;" 
+  allowfullscreen="" 
+  loading="lazy" 
+  referrerpolicy="no-referrer-when-downgrade">
+</iframe>
+
+    </div>
+  </div>
+
+  <p style="text-align:center;">En <strong>LEOS TOURS</strong> sabemos que un viaje es más que un simple destino: es una experiencia que deja huella en el alma.</p>
+  <p style="text-align:center;">Déjanos llevarte de la mano hacia nuevos horizontes, donde vivirás momentos únicos junto a tus seres queridos.</p>
+  <p style="text-align:center;">Llena el formulario para nuestros próximos destinos:</p>
+
+ 
+
+<div id="mi-footer"></div>
+
+<script>
+  fetch('footer.html')
+    .then(res => res.text())
+    .then(data => {
+      document.getElementById('mi-footer').innerHTML = data;
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paquetes Turísticos - La Paz</title>
+  <link rel="stylesheet" href="Lugares.css">
+</head>
+
+<body>
+<div id="mi-encabezado"></div>
+
+  <script>
+    fetch('header.html')
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById('mi-encabezado').innerHTML = data;
+      });
+  </script>
+  <h1>La Paz: tour por el Centro Histórico y Mirador Killi Killi</h1>
+  <!-- Imágenes -->
+  <div class="galeria-flex">
+
+    <img src="imagenes/imagenes_centro/centro2.jpeg" alt="Centro de La Paz" width="300">
+    <img src="imagenes/imagenes index/killikilli.jpg" alt="Mirador Killi Killi" width="300">
+    <img src="imagenes/imagenes_centro/plaza murillo.jpg" alt="Plaza Murillo" width="300">
+    <img src="imagenes/imagenes_centro/calle jaen.jpg" alt="Calle Jaén" width="300">
+    <img src="imagenes/imagenes_centro/teleferico 1.jpg" alt="Teleférico" width="300">
+  </div>
+
+  <h2>Información general</h2>
+
+  <ul>
+    <li><strong>Cancelación gratuita:</strong> Cancela con hasta 48 horas de anticipación y recibe nuestros promociones.</li>
+    <li><strong>Reservar ahora y pagar después:</strong> Planes flexibles: reserva tu plaza de inmediato sin que se te haga el cargo hoy. Incluye visita a Plaza Murillo, Calle Jaén, Mercado de las Brujas y Mirador Killi Killi.</li>
+    <li><strong>Duración:</strong> 1 día. Comprueba la disponibilidad para ver los horarios de inicio.</li>
+  </ul>
+
+  <!-- Precio y disponibilidad -->
+  <h3>Realiza tu reserva</h3>
+  <button onclick="location.href='contactos.html'">Hacer la reserva</button>
+
+  <p><em>Reservar ahora y pagar después</em> te permite asegurarte una plaza, sin que se realice ningún cargo hoy.</p>
+
+
+  <h1>La Paz: experiencia en Teleférico + Iglesia San Francisco</h1>
+
+  <!-- Imágenes -->
+  <div class="galeria-coroico">
+  <img src="imagenes/imagenes_teleferico/teleferico_rojo.jpg" alt="Teleférico Línea Roja">
+  <img src="imagenes/imagenes_teleferico/teleferico_vista.jpg" alt="Vista desde el Teleférico">
+  <img src="imagenes/imagenes_sanfrancisco/sanfrancisco_portada.jpg" alt="Iglesia San Francisco">
+  <img src="imagenes/imagenes_teleferico/teleferico_noche.jpg" alt="Teleférico nocturno">
+</div>
+
+  <h2>Información general</h2>
+
+  <ul>
+    <li><strong>Cancelación gratuita:</strong> Descubre La Paz desde las alturas con el sistema de teleférico más grande del mundo. Recorre la Línea Roja, visita la Iglesia San Francisco y disfruta de las mejores vistas panorámicas de la ciudad.
+¡Bienvenidos a una experiencia única! Mi Teleférico te lleva sobre los techos de La Paz, mientras la Basílica de San Francisco te espera en el corazón del centro histórico.
+Una experiencia inolvidable que combina modernidad y tradición.</li>
+    <li><strong>Reservar ahora y pagar después:</strong> Ya sea que busques vistas aéreas espectaculares o sumergirte en la historia colonial, este tour tiene algo especial para ti.</li>
+    <li><strong>Duración:</strong> Descubre nuestras mejores ofertas en tours guiados, pases de teleférico y paquetes todo incluido.
+Atención personalizada
+Confirmación inmediata
+Soporte local
+
+¡La Paz te espera con los brazos abiertos!</li>
+  </ul>
+
+  <!-- Precio y disponibilidad -->
+  <h3>Realiza tu reserva</h3>
+  <button onclick="location.href='contactos.html'">Hacer la reserva</button>
+  
+<h1>La Paz: Valle de la Luna a 15 Km</h1>
+
+  <!-- Imágenes -->
+  <div class="galeria-luna">
+  <img src="imagenes/valle de la luna noche..jpg" alt="valle noche">
+  <img src="imagenes/valle de la luna noche.jpg" alt="noche">
+  <img src="imagenes/valle de la luna noche2.jpg" alt="vallenoche">
+  <img src="imagenes/valle de luna.jpg" alt="valle de la luna">
+</div>
+
+  <h2>Información general</h2>
+
+  <ul>
+    <li><strong>¿Donde esta ubicada?</strong> Ubicado a tan solo 10 kilómetros del centro de La Paz, el Valle de la Luna es una maravilla geológica que te transportará a otro mundo. Formado por la erosión del viento y el agua sobre suelos arcillosos, este valle presenta formaciones únicas que asemejan un paisaje lunar. Su nombre fue otorgado por el astronauta Neil Armstrong en 1969, quien al visitarlo, lo comparó con la superficie de la luna.</li>
+    <li><strong>¿Qué Puedes Hacer en el Valle de la Luna?</strong>Senderismo y Exploración: Recorre sus senderos que te llevarán al corazón del valle, donde podrás admirar formaciones como "El Buen Abuelo", "Salto de la Vizcacha" y "Sombrero de la Dama". Observación de Flora y Fauna: Descubre más de 32 especies de cactus nativos en el Cactario, y observa lagartijas y vizcachas, típicas de la fauna andina. </li>
+    <li><strong>Cómo Llegar</strong> El Valle de la Luna se encuentra en el macrodistrito de Mallasa, al sur de La Paz. Puedes acceder en taxi, microbús o transporte privado. La entrada tiene un costo de Bs. 3 para nacionales y Bs. 15 para extranjeros.</li>
+  </ul>
+
+  <!-- Precio y disponibilidad -->
+  <h3>Realiza tu reserva</h3>
+  <button onclick="location.href='contactos.html'">Hacer la reserva</button>
+
+  <p><em>Reservar ahora y pagar después</em> te permite asegurarte una plaza, sin que se realice ningún cargo hoy.</p>
+
+<div id="mi-footer"></div>
+
+<script>
+  fetch('footer.html')
+    .then(res => res.text())
+    .then(data => {
+      document.getElementById('mi-footer').innerHTML = data;
+    });
+</script>
+
+
+</body>
+
+</html>
