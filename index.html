@@ -3,92 +3,82 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Aventuras Viajeras</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Aventuras Viajeras - LaPazUrbanaTravel</title>
+  <link rel="stylesheet" href="main.css">
 </head>
 <body>
 
-<div class="menu-graditas-izq">
-  <a href="index.html">Inicio</a>
-  <a href="contactos.html">Contactos</a>
-</div>
+<div id="mi-encabezado"></div>
 
-<div class="menu-graditas-der">
-  <a href="LugaresVisitar.html">Lugares a visitar</a>
-  <a href="https://www.upds.edu.bo/carrera/ingenieria-de-sistemas-la-paz/">UPDS</a>
-</div>
+<script>
+  fetch('header.html')
+    .then(res => res.text())
+    .then(data => {
+      document.getElementById('mi-encabezado').innerHTML = data;
+    });
+</script>
 
-<div class="contenido">
-  <h1>LaPazUrbanaTravel</h1>
-  <p>Lugares por conocer y que la aventura siga</p><br><br>
+<section class="hero-home">
+  <div class="hero-content">
+    <h1>LaPazUrbanaTravel</h1>
+    <p class="tipo-maquina">Lugares por conocer y que la aventura siga</p>
+  </div>
+</section>
+
+<section class="collage-section animar-entrada">
+  <h2>Descubre nuestros destinos</h2>
   <div class="collage">
     <div class="imagen-con-nombre">
-      <a href="copacabana.html">
+      <a href="killikilli.html">
         <img src="imagenes/imagenes index/killikilli.jpg" alt="Mirador Killi Killi" class="rombo">
       </a>
       <div class="nombre-lugar">Mirador Killi Killi</div>
     </div>
-    
+
     <div class="imagen-con-nombre">
       <a href="valledelaluna.html">
         <img src="imagenes/imagenes index/paisaje 2.jpg" alt="Valle de la Luna" class="rombo">
       </a>
       <div class="nombre-lugar">Valle de la Luna</div>
     </div>
-  
+
     <div class="imagen-con-nombre">
-      <a href="illimani.html">
+      <a href="sanfrancisco.html">
         <img src="imagenes/imagenes index/sanfrancisco.jpg" alt="Iglesia San Francisco" class="rombo">
       </a>
       <div class="nombre-lugar">Iglesia San Francisco</div>
     </div>
-  
+
     <div class="imagen-con-nombre">
-      <a href="coroico.html">
+      <a href="teleferico.html">
         <img src="imagenes/imagenes index/teleferico.jpg" alt="Teleférico" class="rombo">
       </a>
       <div class="nombre-lugar">Teleférico La Paz</div>
     </div>
-  
+
     <div class="imagen-con-nombre">
       <a href="centro.html">
-        <img src="imagenes/imagenes index/centro.jpeg" alt="CENTRO" class="rombo">
+        <img src="imagenes/imagenes index/centro.jpeg" alt="Centro Histórico" class="rombo">
       </a>
-      <div class="nombre-lugar">La paz</div>
+      <div class="nombre-lugar">Centro de La Paz</div>
     </div>
   </div>
+</section>
 
-  <footer class="footer">
-    <div class="footer-container">
-      <div class="footer-logo">
-        <h2>Aventuras Viajeras</h2>
-        <p>Explora, sueña y descubre con nosotros</p>
-      </div>
-  
-      <div class="footer-links">
-        <h4>Enlaces rápidos</h4>
-        <ul>
-          <li><a href="index.html">Inicio</a></li>
-          <li><a href="Lugaresvisitar.html">Destinos</a></li>
-          <li><a href="contactos.html">Contacto</a></li>
-        </ul>
-      </div>
-  
-      <div class="footer-social">
-        <h4>Síguenos</h4>
-        <div class="social-icons">
-          <a href="https://www.facebook.com/?locale=es_LA" target="_blank"><img src="imagenes/iconos/facebook.png" alt="Facebook"></a>
-          <a href="https://www.instagram.com/TuPaginaDeViajes" target="_blank"><img src="imagenes/iconos/instagram.png" alt="Instagram"></a>
-          <a href="https://www.tiktok.com/@TuPaginaDeViajes" target="_blank"><img src="imagenes/iconos/tik-tok.png" alt="TikTok"></a>
-        </div>
-      </div>
-    </div>
-  
-    <div class="foositer-bottom">
-      <p>© 2025 Aventuras Viajeras </p>
-    </div>
-  </footer>
-  
+<div id="mi-footer"></div>
+
+<script>
+  fetch('footer.html')
+    .then(res => res.text())
+    .then(data => {
+      document.getElementById('mi-footer').innerHTML = data;
+    });
+</script>
+
+<button class="scroll-top" title="Volver arriba">&#8593;</button>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="script.js"></script>
+
 </body>
 </html>
-

@@ -4,11 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Paquetes Turísticos - La Paz</title>
-  <link rel="stylesheet" href="Lugares.css">
+  <link rel="stylesheet" href="main.css">
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css"/>
 </head>
 
 <body>
-<div id="mi-encabezado"></div>
+  <div id="mi-encabezado"></div>
 
   <script>
     fetch('header.html')
@@ -17,96 +19,217 @@
         document.getElementById('mi-encabezado').innerHTML = data;
       });
   </script>
-  <h1>La Paz: tour por el Centro Histórico y Mirador Killi Killi</h1>
-  <!-- Imágenes -->
-  <div class="galeria-flex">
 
-    <img src="imagenes/imagenes_centro/centro2.jpeg" alt="Centro de La Paz" width="300">
-    <img src="imagenes/imagenes index/killikilli.jpg" alt="Mirador Killi Killi" width="300">
-    <img src="imagenes/imagenes_centro/plaza murillo.jpg" alt="Plaza Murillo" width="300">
-    <img src="imagenes/imagenes_centro/calle jaen.jpg" alt="Calle Jaén" width="300">
-    <img src="imagenes/imagenes_centro/teleferico 1.jpg" alt="Teleférico" width="300">
+  <h1 style="text-align:center; color:var(--primary); padding:40px 20px 0; font-size:2rem;">
+    Nuestros Paquetes Turísticos
+  </h1>
+
+  <!-- PAQUETE 1 -->
+  <div class="paquete animar-entrada">
+    <div class="paquete-header">
+      <h2>La Paz: Tour Centro Histórico + Mirador Killi Killi</h2>
+    </div>
+    <div class="paquete-body">
+      <div class="galeria-flex">
+        <a href="imagenes/imagenes_centro/centro2.jpeg" data-lightbox="paquete1" data-title="Centro de La Paz">
+          <img src="imagenes/imagenes_centro/centro2.jpeg" alt="Centro de La Paz" width="300" style="width:250px; border-radius:10px; box-shadow:0 5px 15px rgba(0,0,0,0.2);">
+        </a>
+        <a href="imagenes/imagenes index/killikilli.jpg" data-lightbox="paquete1" data-title="Mirador Killi Killi">
+          <img src="imagenes/imagenes index/killikilli.jpg" alt="Mirador Killi Killi" width="300" style="width:250px; border-radius:10px; box-shadow:0 5px 15px rgba(0,0,0,0.2);">
+        </a>
+        <a href="imagenes/imagenes_centro/plaza murillo.jpg" data-lightbox="paquete1" data-title="Plaza Murillo">
+          <img src="imagenes/imagenes_centro/plaza murillo.jpg" alt="Plaza Murillo" width="300" style="width:250px; border-radius:10px; box-shadow:0 5px 15px rgba(0,0,0,0.2);">
+        </a>
+        <a href="imagenes/imagenes_centro/calle jaen.jpg" data-lightbox="paquete1" data-title="Calle Jaén">
+          <img src="imagenes/imagenes_centro/calle jaen.jpg" alt="Calle Jaén" width="300" style="width:250px; border-radius:10px; box-shadow:0 5px 15px rgba(0,0,0,0.2);">
+        </a>
+        <a href="imagenes/imagenes_centro/teleferico 1.jpg" data-lightbox="paquete1" data-title="Teleférico">
+          <img src="imagenes/imagenes_centro/teleferico 1.jpg" alt="Teleférico" width="300" style="width:250px; border-radius:10px; box-shadow:0 5px 15px rgba(0,0,0,0.2);">
+        </a>
+      </div>
+
+      <h3>Información general</h3>
+      <ul>
+        <li><strong>Cancelación gratuita:</strong> Cancela con hasta 48 horas de anticipación y recibe nuestras promociones.</li>
+        <li><strong>Reservar ahora y pagar después:</strong> Planes flexibles: reserva tu plaza sin que se te haga el cargo hoy. Incluye visita a Plaza Murillo, Calle Jaén, Mercado de las Brujas y Mirador Killi Killi.</li>
+        <li><strong>Duración:</strong> 1 día. Comprueba la disponibilidad para ver los horarios de inicio.</li>
+      </ul>
+
+      <button class="toggle-info">Ver más detalles</button>
+      <div class="info-extra">
+        <p><strong>Itinerario:</strong> Salida desde el centro de La Paz a las 9:00 AM. Visita guiada por Plaza Murillo, Calle Jaén, Mercado de las Brujas. Almuerzo libre. Por la tarde, ascenso al Mirador Killi Killi para el atardecer.</p>
+        <p><strong>Incluye:</strong> Guía bilingüe, transporte turístico, seguro de viaje.</p>
+        <p><strong>No incluye:</strong> Alimentación, gastos personales, propinas.</p>
+      </div>
+
+      <h3 style="margin-top:20px;">Realiza tu reserva</h3>
+      <button class="btn-reserva" onclick="location.href='contactos.html'">Hacer la reserva</button>
+    </div>
   </div>
 
-  <h2>Información general</h2>
+  <!-- PAQUETE 2 -->
+  <div class="paquete animar-entrada">
+    <div class="paquete-header">
+      <h2>La Paz: Experiencia Teleférico + Iglesia San Francisco</h2>
+    </div>
+    <div class="paquete-body">
+      <div class="galeria-coroico">
+        <a href="imagenes/imagenes_teleferico/teleferico_rojo.jpg" data-lightbox="paquete2" data-title="Teleférico Línea Roja">
+          <img src="imagenes/imagenes_teleferico/teleferico_rojo.jpg" alt="Teleférico Línea Roja">
+        </a>
+        <a href="imagenes/imagenes_teleferico/teleferico_vista.jpg" data-lightbox="paquete2" data-title="Vista desde el Teleférico">
+          <img src="imagenes/imagenes_teleferico/teleferico_vista.jpg" alt="Vista desde el Teleférico">
+        </a>
+        <a href="imagenes/imagenes_sanfrancisco/sanfrancisco_portada.jpg" data-lightbox="paquete2" data-title="Iglesia San Francisco">
+          <img src="imagenes/imagenes_sanfrancisco/sanfrancisco_portada.jpg" alt="Iglesia San Francisco">
+        </a>
+        <a href="imagenes/imagenes_teleferico/teleferico_noche.jpg" data-lightbox="paquete2" data-title="Teleférico nocturno">
+          <img src="imagenes/imagenes_teleferico/teleferico_noche.jpg" alt="Teleférico nocturno">
+        </a>
+      </div>
 
-  <ul>
-    <li><strong>Cancelación gratuita:</strong> Cancela con hasta 48 horas de anticipación y recibe nuestros promociones.</li>
-    <li><strong>Reservar ahora y pagar después:</strong> Planes flexibles: reserva tu plaza de inmediato sin que se te haga el cargo hoy. Incluye visita a Plaza Murillo, Calle Jaén, Mercado de las Brujas y Mirador Killi Killi.</li>
-    <li><strong>Duración:</strong> 1 día. Comprueba la disponibilidad para ver los horarios de inicio.</li>
-  </ul>
+      <h3>Información general</h3>
+      <ul>
+        <li><strong>Cancelación gratuita:</strong> Descubre La Paz desde las alturas con el sistema de teleférico más grande del mundo. Recorre la Línea Roja, visita la Iglesia San Francisco y disfruta de las mejores vistas panorámicas.</li>
+        <li><strong>Reservar ahora y pagar después:</strong> Ya sea que busques vistas aéreas espectaculares o sumergirte en la historia colonial, este tour tiene algo especial para ti.</li>
+        <li><strong>Incluye:</strong> Pase de teleférico (línea roja y amarilla), guía local, entrada a la Iglesia San Francisco.</li>
+      </ul>
 
-  <!-- Precio y disponibilidad -->
-  <h3>Realiza tu reserva</h3>
-  <button onclick="location.href='contactos.html'">Hacer la reserva</button>
+      <button class="toggle-info">Ver más detalles</button>
+      <div class="info-extra">
+        <p><strong>Itinerario:</strong> Encuentro en la Estación Central a las 10:00 AM. Recorrido en la Línea Roja hasta El Alto, visita al mirador. Descenso y caminata a la Iglesia San Francisco. Tour guiado por el centro histórico.</p>
+        <p><strong>Duración:</strong> 4 horas aproximadamente.</p>
+        <p><strong>Recomendado:</strong> Llevar cámara fotográfica y ropa cómoda.</p>
+      </div>
 
-  <p><em>Reservar ahora y pagar después</em> te permite asegurarte una plaza, sin que se realice ningún cargo hoy.</p>
+      <h3 style="margin-top:20px;">Realiza tu reserva</h3>
+      <button class="btn-reserva" onclick="location.href='contactos.html'">Hacer la reserva</button>
+    </div>
+  </div>
 
+  <!-- PAQUETE 3 -->
+  <div class="paquete animar-entrada">
+    <div class="paquete-header">
+      <h2>La Paz: Valle de la Luna</h2>
+    </div>
+    <div class="paquete-body">
+      <div class="galeria-luna">
+        <a href="imagenes/valle de la luna noche..jpg" data-lightbox="paquete3" data-title="Valle de la Luna noche">
+          <img src="imagenes/valle de la luna noche..jpg" alt="Valle noche">
+        </a>
+        <a href="imagenes/valle de la luna noche.jpg" data-lightbox="paquete3" data-title="Valle de la Luna">
+          <img src="imagenes/valle de la luna noche.jpg" alt="Noche">
+        </a>
+        <a href="imagenes/valle de la luna noche2.jpg" data-lightbox="paquete3" data-title="Valle nocturno">
+          <img src="imagenes/valle de la luna noche2.jpg" alt="Valle noche">
+        </a>
+        <a href="imagenes/valle de luna.jpg" data-lightbox="paquete3" data-title="Valle de la Luna">
+          <img src="imagenes/valle de luna.jpg" alt="Valle de la Luna">
+        </a>
+      </div>
 
-  <h1>La Paz: experiencia en Teleférico + Iglesia San Francisco</h1>
+      <h3>Información general</h3>
+      <ul>
+        <li><strong>¿Dónde está ubicada?</strong> A tan solo 10 kilómetros del centro de La Paz, el Valle de la Luna es una maravilla geológica que te transportará a otro mundo.</li>
+        <li><strong>¿Qué puedes hacer?</strong> Senderismo y exploración por senderos como "El Buen Abuelo", "Salto de la Vizcacha" y "Sombrero de la Dama". Observación de más de 32 especies de cactus nativos.</li>
+        <li><strong>Cómo llegar:</strong> El Valle de la Luna se encuentra en el macrodistrito de Mallasa. Acceso en taxi, microbús o transporte privado. Costo de entrada: Bs. 3 (nacionales) / Bs. 15 (extranjeros).</li>
+      </ul>
 
-  <!-- Imágenes -->
-  <div class="galeria-coroico">
-  <img src="imagenes/imagenes_teleferico/teleferico_rojo.jpg" alt="Teleférico Línea Roja">
-  <img src="imagenes/imagenes_teleferico/teleferico_vista.jpg" alt="Vista desde el Teleférico">
-  <img src="imagenes/imagenes_sanfrancisco/sanfrancisco_portada.jpg" alt="Iglesia San Francisco">
-  <img src="imagenes/imagenes_teleferico/teleferico_noche.jpg" alt="Teleférico nocturno">
-</div>
+      <button class="toggle-info">Ver más detalles</button>
+      <div class="info-extra">
+        <p><strong>Itinerario:</strong> Salida a las 9:00 AM. Traslado al Valle de la Luna. Recorrido por el Sendero del Sol (45 min) y Sendero de la Luna (25 min). Visita al centro de interpretación y artesanías. Retorno al centro a las 13:00.</p>
+        <p><strong>Incluye:</strong> Transporte ida y vuelta, guía local, entrada al valle.</p>
+        <p><strong>Recomendado:</strong> Llevar agua, protector solar, ropa cómoda y cámara.</p>
+      </div>
 
-  <h2>Información general</h2>
+      <h3 style="margin-top:20px;">Realiza tu reserva</h3>
+      <button class="btn-reserva" onclick="location.href='contactos.html'">Hacer la reserva</button>
+    </div>
+  </div>
 
-  <ul>
-    <li><strong>Cancelación gratuita:</strong> Descubre La Paz desde las alturas con el sistema de teleférico más grande del mundo. Recorre la Línea Roja, visita la Iglesia San Francisco y disfruta de las mejores vistas panorámicas de la ciudad.
-¡Bienvenidos a una experiencia única! Mi Teleférico te lleva sobre los techos de La Paz, mientras la Basílica de San Francisco te espera en el corazón del centro histórico.
-Una experiencia inolvidable que combina modernidad y tradición.</li>
-    <li><strong>Reservar ahora y pagar después:</strong> Ya sea que busques vistas aéreas espectaculares o sumergirte en la historia colonial, este tour tiene algo especial para ti.</li>
-    <li><strong>Duración:</strong> Descubre nuestras mejores ofertas en tours guiados, pases de teleférico y paquetes todo incluido.
-Atención personalizada
-Confirmación inmediata
-Soporte local
+  <!-- TABLA DATATABLES -->
+  <div class="tabla-paquetes-section animar-entrada">
+    <h2>Comparativa de Paquetes</h2>
+    <table id="tabla-paquetes" class="display" style="width:100%">
+      <thead>
+        <tr>
+          <th>Paquete</th>
+          <th>Duración</th>
+          <th>Incluye</th>
+          <th>Precio</th>
+          <th>Disponibilidad</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Centro Histórico + Killi Killi</td>
+          <td>1 día</td>
+          <td>Guía, transporte, seguro</td>
+          <td>Bs. 150</td>
+          <td>Lun - Sáb</td>
+        </tr>
+        <tr>
+          <td>Teleférico + San Francisco</td>
+          <td>4 horas</td>
+          <td>Pase teleférico, guía, entrada iglesia</td>
+          <td>Bs. 120</td>
+          <td>Lun - Dom</td>
+        </tr>
+        <tr>
+          <td>Valle de la Luna</td>
+          <td>Media día</td>
+          <td>Transporte, guía, entrada</td>
+          <td>Bs. 100</td>
+          <td>Mar - Dom</td>
+        </tr>
+        <tr>
+          <td>City Tour Completo</td>
+          <td>2 días</td>
+          <td>Todo incluido + hospedaje</td>
+          <td>Bs. 450</td>
+          <td>Prev. reserva</td>
+        </tr>
+        <tr>
+          <td>La Paz Nocturna</td>
+          <td>3 horas</td>
+          <td>Teleférico nocturno, cena, guía</td>
+          <td>Bs. 200</td>
+          <td>Vie - Sáb</td>
+        </tr>
+        <tr>
+          <td>Ruta de las Iglesias</td>
+          <td>5 horas</td>
+          <td>Guía, entradas, transporte</td>
+          <td>Bs. 130</td>
+          <td>Lun - Vie</td>
+        </tr>
+        <tr>
+          <td>Mercados y Sabores</td>
+          <td>4 horas</td>
+          <td>Guía, degustaciones</td>
+          <td>Bs. 110</td>
+          <td>Mié - Dom</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 
-¡La Paz te espera con los brazos abiertos!</li>
-  </ul>
+  <div id="mi-footer"></div>
 
-  <!-- Precio y disponibilidad -->
-  <h3>Realiza tu reserva</h3>
-  <button onclick="location.href='contactos.html'">Hacer la reserva</button>
-  
-<h1>La Paz: Valle de la Luna a 15 Km</h1>
+  <script>
+    fetch('footer.html')
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById('mi-footer').innerHTML = data;
+      });
+  </script>
 
-  <!-- Imágenes -->
-  <div class="galeria-luna">
-  <img src="imagenes/valle de la luna noche..jpg" alt="valle noche">
-  <img src="imagenes/valle de la luna noche.jpg" alt="noche">
-  <img src="imagenes/valle de la luna noche2.jpg" alt="vallenoche">
-  <img src="imagenes/valle de luna.jpg" alt="valle de la luna">
-</div>
+  <button class="scroll-top" title="Volver arriba">&#8593;</button>
 
-  <h2>Información general</h2>
-
-  <ul>
-    <li><strong>¿Donde esta ubicada?</strong> Ubicado a tan solo 10 kilómetros del centro de La Paz, el Valle de la Luna es una maravilla geológica que te transportará a otro mundo. Formado por la erosión del viento y el agua sobre suelos arcillosos, este valle presenta formaciones únicas que asemejan un paisaje lunar. Su nombre fue otorgado por el astronauta Neil Armstrong en 1969, quien al visitarlo, lo comparó con la superficie de la luna.</li>
-    <li><strong>¿Qué Puedes Hacer en el Valle de la Luna?</strong>Senderismo y Exploración: Recorre sus senderos que te llevarán al corazón del valle, donde podrás admirar formaciones como "El Buen Abuelo", "Salto de la Vizcacha" y "Sombrero de la Dama". Observación de Flora y Fauna: Descubre más de 32 especies de cactus nativos en el Cactario, y observa lagartijas y vizcachas, típicas de la fauna andina. </li>
-    <li><strong>Cómo Llegar</strong> El Valle de la Luna se encuentra en el macrodistrito de Mallasa, al sur de La Paz. Puedes acceder en taxi, microbús o transporte privado. La entrada tiene un costo de Bs. 3 para nacionales y Bs. 15 para extranjeros.</li>
-  </ul>
-
-  <!-- Precio y disponibilidad -->
-  <h3>Realiza tu reserva</h3>
-  <button onclick="location.href='contactos.html'">Hacer la reserva</button>
-
-  <p><em>Reservar ahora y pagar después</em> te permite asegurarte una plaza, sin que se realice ningún cargo hoy.</p>
-
-<div id="mi-footer"></div>
-
-<script>
-  fetch('footer.html')
-    .then(res => res.text())
-    .then(data => {
-      document.getElementById('mi-footer').innerHTML = data;
-    });
-</script>
-
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
+  <script src="script.js"></script>
 
 </body>
-
 </html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Teleférico La Paz - Mi Teleférico</title>
+  <link rel="stylesheet" href="main.css" />
+  <link rel="stylesheet" href="destinos.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css"/>
+</head>
+<body>
+
+<div id="mi-encabezado"></div>
+
+<script>
+  fetch('header.html')
+    .then(res => res.text())
+    .then(data => {
+      document.getElementById('mi-encabezado').innerHTML = data;
+    });
+</script>
+
+<section class="hero-teleferico" id="inicio">
+  <div class="hero-texto">
+    <h1>Mi Teleférico: La Paz desde las alturas</h1>
+    <p>"Surca los cielos y descubre la ciudad desde una perspectiva única"</p>
+  </div>
+</section>
+
+<section class="lugares-slider" id="lugares">
+  <h2>Destinos destacados</h2>
+  <div class="slick-slider">
+    <div class="tarjeta">
+      <a href="imagenes/imagenes_teleferico/teleferico_rojo.jpg" data-lightbox="galeria-teleferico" data-title="Línea Roja">
+        <img src="imagenes/imagenes_teleferico/teleferico_rojo.jpg" alt="Línea Roja">
+      </a>
+      <h3>Línea Roja</h3>
+      <p>La primera línea, conecta el centro con El Alto</p>
+    </div>
+    <div class="tarjeta">
+      <a href="imagenes/imagenes_teleferico/teleferico_vista.jpg" data-lightbox="galeria-teleferico" data-title="Vistas Panorámicas">
+        <img src="imagenes/imagenes_teleferico/teleferico_vista.jpg" alt="Vistas aéreas">
+      </a>
+      <h3>Vistas Panorámicas</h3>
+      <p>Observa la ciudad como nunca antes desde las cabinas</p>
+    </div>
+    <div class="tarjeta">
+      <a href="imagenes/imagenes_teleferico/teleferico_linea.jpg" data-lightbox="galeria-teleferico" data-title="Red de Líneas">
+        <img src="imagenes/imagenes_teleferico/teleferico_linea.jpg" alt="Líneas del teleférico">
+      </a>
+      <h3>Red de Líneas</h3>
+      <p>10 líneas que conectan toda la ciudad</p>
+    </div>
+    <div class="tarjeta">
+      <a href="imagenes/imagenes_teleferico/teleferico_noche.jpg" data-lightbox="galeria-teleferico" data-title="Teleférico Nocturno">
+        <img src="imagenes/imagenes_teleferico/teleferico_noche.jpg" alt="Teleférico de noche">
+      </a>
+      <h3>Teleférico Nocturno</h3>
+      <p>La ciudad iluminada desde las alturas</p>
+    </div>
+  </div>
+</section>
+
+<section class="descripcion-destino animar-entrada">
+  <h3>Mi Teleférico</h3>
+  <p>Inaugurado en 2014, Mi Teleférico es el sistema de transporte por cable más grande del mundo. Con 10 líneas y más de 30 kilómetros de recorrido, conecta La Paz con El Alto y otros municipios, ofreciendo vistas espectaculares de la cuenca paceña.</p>
+  <button class="toggle-detalle">Ver más</button>
+  <div class="detalle-extra">
+    <p>Más que un medio de transporte, es una atracción turística imperdible que te muestra la ciudad desde una perspectiva aérea inigualable. El precio del pasaje es accesible: Bs. 3 por viaje.</p>
+  </div>
+</section>
+
+<section class="revista" id="actividades">
+  <h2>¿Qué hacer en MI TELEFÉRICO?</h2>
+
+  <div class="bloque animar-entrada">
+    <div class="img-contenedor">
+      <a href="imagenes/imagenes_teleferico/teleferico_rojo.jpg" data-lightbox="actividades-teleferico" data-title="Línea Roja">
+        <div class="img-hover">
+          <img src="imagenes/imagenes_teleferico/teleferico_rojo.jpg" alt="Línea Roja">
+          <div class="overlay">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram" class="icono-hover">
+          </div>
+        </div>
+      </a>
+    </div>
+    <div class="texto">
+      <h3 id="p1">Línea Roja</h3>
+      <p>Fue la primera línea inaugurada y conecta la Estación Central (centro de La Paz) con la ciudad de El Alto. El recorrido dura aproximadamente 10 minutos y ofrece vistas impresionantes.</p>
+      <p><strong>Datos:</strong> 3.9 km de recorrido, frecuencia cada 12 segundos, capacidad de 3.000 pasajeros por hora.</p>
+    </div>
+  </div>
+
+  <div class="bloque inverso animar-entrada">
+    <div class="img-contenedor">
+      <a href="imagenes/imagenes_teleferico/teleferico_vista.jpg" data-lightbox="actividades-teleferico" data-title="Vistas Panorámicas">
+        <div class="img-hover">
+          <img src="imagenes/imagenes_teleferico/teleferico_vista.jpg" alt="Vistas panorámicas">
+          <div class="overlay">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram" class="icono-hover">
+          </div>
+        </div>
+      </a>
+    </div>
+    <div class="texto">
+      <h3 id="p2">Vistas Panorámicas</h3>
+      <p>El teleférico ofrece las mejores vistas aéreas de La Paz. Desde las cabinas puedes ver el centro histórico, el imponente Illimani, el altiplano y la ciudad de El Alto.</p>
+      <p>Recomendación: Viajar en horas de luz natural para apreciar el paisaje.</p>
+    </div>
+  </div>
+
+  <div class="bloque animar-entrada">
+    <div class="img-contenedor">
+      <a href="imagenes/imagenes_teleferico/teleferico_linea.jpg" data-lightbox="actividades-teleferico" data-title="Red de Líneas">
+        <div class="img-hover">
+          <img src="imagenes/imagenes_teleferico/teleferico_linea.jpg" alt="Red de líneas">
+          <div class="overlay">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram" class="icono-hover">
+          </div>
+        </div>
+      </a>
+    </div>
+    <div class="texto">
+      <h3 id="p3">Red de Líneas</h3>
+      <p>Actualmente Mi Teleférico cuenta con 10 líneas operativas: Roja, Amarilla, Verde, Azul, Naranja, Blanca, Celeste, Morada, Café y Plateada. La red completa supera los 30 km de extensión.</p>
+      <p>Es el sistema de teleférico más grande del mundo. Puedes hacer transbordos entre líneas de forma sencilla.</p>
+    </div>
+  </div>
+
+  <div class="bloque inverso animar-entrada">
+    <div class="img-contenedor">
+      <a href="imagenes/imagenes_teleferico/teleferico_noche.jpg" data-lightbox="actividades-teleferico" data-title="Teleférico Nocturno">
+        <div class="img-hover">
+          <img src="imagenes/imagenes_teleferico/teleferico_noche.jpg" alt="Teleférico nocturno">
+          <div class="overlay">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram" class="icono-hover">
+          </div>
+        </div>
+      </a>
+    </div>
+    <div class="texto">
+      <h3 id="p4">Teleférico Nocturno</h3>
+      <p>El teleférico opera hasta las 23:00 horas, lo que permite disfrutar de la ciudad iluminada desde las alturas. Las líneas Roja y Amarilla ofrecen las mejores vistas nocturnas.</p>
+      <p>Recomendado para una cita romántica o sesión de fotos nocturna.</p>
+    </div>
+  </div>
+
+</section>
+
+<section class="info-horizontal" id="informacion">
+  <h2>Todo lo que debes saber</h2>
+  <div class="info-filas">
+    <div class="info-item">
+      <h3>¿Cómo usar el Teleférico?</h3>
+      <p>Compra tu tarjeta en cualquier estación. El pasaje cuesta Bs. 3 por viaje. Horario: 6:00 a 23:00 (lunes a domingo). Acepta pago en efectivo y tarjeta.</p>
+    </div>
+    <div class="info-item">
+      <h3>Líneas turísticas</h3>
+      <p>Línea Roja: Centro - El Alto. Línea Amarilla: Sopocachi - Centro. Línea Verde: Sur - Centro. Línea Azul: conecta con el aeropuerto.</p>
+    </div>
+    <div class="info-item">
+      <h3>Recomendaciones</h3>
+      <p>Viajar en horas de luz para mejores vistas. Evitar horas pico (7:00-9:00 y 17:00-19:00). El teleférico es seguro y accesible para todas las edades.</p>
+    </div>
+  </div>
+</section>
+
+<div id="mi-footer"></div>
+
+<script>
+  fetch('footer.html')
+    .then(res => res.text())
+    .then(data => {
+      document.getElementById('mi-footer').innerHTML = data;
+    });
+</script>
+
+<button class="scroll-top" title="Volver arriba">&#8593;</button>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

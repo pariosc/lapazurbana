@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Iglesia San Francisco - La Paz</title>
+  <link rel="stylesheet" href="main.css" />
+  <link rel="stylesheet" href="destinos.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css"/>
+</head>
+<body>
+
+<div id="mi-encabezado"></div>
+
+<script>
+  fetch('header.html')
+    .then(res => res.text())
+    .then(data => {
+      document.getElementById('mi-encabezado').innerHTML = data;
+    });
+</script>
+
+<section class="hero-sanfrancisco" id="inicio">
+  <div class="hero-texto">
+    <h1>Iglesia San Francisco: Fe e historia en el corazón de La Paz</h1>
+    <p>"Donde la arquitectura colonial y la devoción se encuentran en el centro de la ciudad"</p>
+  </div>
+</section>
+
+<section class="lugares-slider" id="lugares">
+  <h2>Destinos destacados</h2>
+  <div class="slick-slider">
+    <div class="tarjeta">
+      <a href="imagenes/imagenes_sanfrancisco/plaza_murillo.jpg" data-lightbox="galeria-sanfrancisco" data-title="Plaza Murillo">
+        <img src="imagenes/imagenes_sanfrancisco/plaza_murillo.jpg" alt="Plaza Murillo">
+      </a>
+      <h3>Plaza Murillo</h3>
+      <p>El corazón político de Bolivia, frente a la Iglesia San Francisco</p>
+    </div>
+    <div class="tarjeta">
+      <a href="imagenes/imagenes_sanfrancisco/calle_jaen.jpg" data-lightbox="galeria-sanfrancisco" data-title="Calle Jaén">
+        <img src="imagenes/imagenes_sanfrancisco/calle_jaen.jpg" alt="Calle Jaén">
+      </a>
+      <h3>Calle Jaén</h3>
+      <p>Un viaje al pasado entre faroles coloniales y museos</p>
+    </div>
+    <div class="tarjeta">
+      <a href="imagenes/imagenes_sanfrancisco/mercado_brujas.jpg" data-lightbox="galeria-sanfrancisco" data-title="Mercado de las Brujas">
+        <img src="imagenes/imagenes_sanfrancisco/mercado_brujas.jpg" alt="Mercado de las Brujas">
+      </a>
+      <h3>Mercado de las Brujas</h3>
+      <p>Magia, tradición y cultura andina a pocas calles del templo</p>
+    </div>
+    <div class="tarjeta">
+      <a href="imagenes/imagenes_centro/teleferico 3.jpg" data-lightbox="galeria-sanfrancisco" data-title="Mi Teleférico">
+        <img src="imagenes/imagenes_centro/teleferico 3.jpg" alt="Teleférico">
+      </a>
+      <h3>Mi Teleférico</h3>
+      <p>Vistas espectaculares de la ciudad desde las alturas</p>
+    </div>
+  </div>
+</section>
+
+<section class="descripcion-destino animar-entrada">
+  <h3>Iglesia San Francisco</h3>
+  <p>La Basílica de San Francisco es uno de los templos coloniales más importantes de Bolivia. Construida entre 1548 y 1772, su fachada barroca andina es una obra maestra que fusiona la iconografía católica con símbolos indígenas.</p>
+  <button class="toggle-detalle">Ver más</button>
+  <div class="detalle-extra">
+    <p>Ubicada en pleno centro histórico de La Paz, es un punto de partida ideal para recorrer la ciudad. Su interior alberga un impresionante altar barroco y obras de arte colonial. El museo del convento ofrece visitas guiadas.</p>
+  </div>
+</section>
+
+<section class="revista" id="actividades">
+  <h2>¿Qué hacer en SAN FRANCISCO?</h2>
+
+  <div class="bloque animar-entrada">
+    <div class="img-contenedor">
+      <a href="imagenes/imagenes_sanfrancisco/plaza_murillo.jpg" data-lightbox="actividades-sanfrancisco" data-title="Plaza Murillo">
+        <div class="img-hover">
+          <img src="imagenes/imagenes_sanfrancisco/plaza_murillo.jpg" alt="Plaza Murillo">
+          <div class="overlay">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram" class="icono-hover">
+          </div>
+        </div>
+      </a>
+    </div>
+    <div class="texto">
+      <h3 id="p1">Plaza Murillo</h3>
+      <p>Rodeada por el Palacio Quemado, la Catedral Metropolitana y la Asamblea Legislativa, esta plaza es el centro político del país. A solo una cuadra de la Iglesia San Francisco.</p>
+      <p>Ideal para tomarse fotos, descansar y observar la vida paceña. Hay visitas guiadas al Parlamento y Catedral.</p>
+    </div>
+  </div>
+
+  <div class="bloque inverso animar-entrada">
+    <div class="img-contenedor">
+      <a href="imagenes/imagenes_sanfrancisco/calle_jaen2.jpg" data-lightbox="actividades-sanfrancisco" data-title="Calle Jaén">
+        <div class="img-hover">
+          <img src="imagenes/imagenes_sanfrancisco/calle_jaen2.jpg" alt="Calle Jaén">
+          <div class="overlay">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram" class="icono-hover">
+          </div>
+        </div>
+      </a>
+    </div>
+    <div class="texto">
+      <h3 id="p2">Calle Jaén</h3>
+      <p>Esta calle empedrada es una de las mejor conservadas de la época colonial. A solo minutos de San Francisco, sus casas coloridas albergan museos, cafés y tiendas de arte.</p>
+      <p><strong>Museos:</strong> Museo Costumbrista, Museo de Metales Preciosos, Museo del Litoral, Casa de Murillo.</p>
+    </div>
+  </div>
+
+  <div class="bloque animar-entrada">
+    <div class="img-contenedor">
+      <a href="imagenes/imagenes_sanfrancisco/mercado_brujas2.jpg" data-lightbox="actividades-sanfrancisco" data-title="Mercado de las Brujas">
+        <div class="img-hover">
+          <img src="imagenes/imagenes_sanfrancisco/mercado_brujas2.jpg" alt="Mercado de las Brujas">
+          <div class="overlay">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram" class="icono-hover">
+          </div>
+        </div>
+      </a>
+    </div>
+    <div class="texto">
+      <h3 id="p3">Mercado de las Brujas</h3>
+      <p>Ubicado en la calle Linares, a pocas cuadras de San Francisco, este mercado único ofrece amuletos, hierbas medicinales y objetos rituales de la cultura aymara.</p>
+      <p>Un lugar lleno de color, energía y tradición ancestral. Los comerciantes explican con gusto el uso de cada objeto.</p>
+    </div>
+  </div>
+
+  <div class="bloque inverso animar-entrada">
+    <div class="img-contenedor">
+      <a href="imagenes/imagenes_centro/teleferico 2.jpg" data-lightbox="actividades-sanfrancisco" data-title="Mi Teleférico">
+        <div class="img-hover">
+          <img src="imagenes/imagenes_centro/teleferico 2.jpg" alt="Teleférico">
+          <div class="overlay">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram" class="icono-hover">
+          </div>
+        </div>
+      </a>
+    </div>
+    <div class="texto">
+      <h3 id="p4">Mi Teleférico</h3>
+      <p>Desde la estación central, a minutos de San Francisco, puedes abordar el teleférico y obtener una vista aérea espectacular de toda La Paz.</p>
+      <p>Recomendado: subir al atardecer. Puedes combinarlo con una visita al Museo Tren del Cielo.</p>
+    </div>
+  </div>
+
+</section>
+
+<section class="info-horizontal" id="informacion">
+  <h2>Todo lo que debes saber</h2>
+  <div class="info-filas">
+    <div class="info-item">
+      <h3>¿Cómo llegar?</h3>
+      <p>La Iglesia San Francisco está en pleno centro de La Paz, en la calle Colón esquina Sagárnaga. Puedes llegar caminando desde cualquier punto del centro histórico o en transporte público.</p>
+    </div>
+    <div class="info-item">
+      <h3>Horarios</h3>
+      <p>Abierta al público de lunes a sábado de 9:00 a 18:00. Misas dominicales a las 7:00, 9:00, 11:00 y 18:00. Entrada gratuita para la iglesia.</p>
+    </div>
+    <div class="info-item">
+      <h3>Recomendaciones</h3>
+      <p>Llevar ropa cómoda y abrigo. Protector solar y agua. Visitar temprano para evitar multitudes. La fachada barroca andina es una obra de arte imperdible.</p>
+    </div>
+  </div>
+</section>
+
+<div id="mi-footer"></div>
+
+<script>
+  fetch('footer.html')
+    .then(res => res.text())
+    .then(data => {
+      document.getElementById('mi-footer').innerHTML = data;
+    });
+</script>
+
+<button class="scroll-top" title="Volver arriba">&#8593;</button>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

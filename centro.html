@@ -1,213 +1,171 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Centro Histórico - La Paz</title>
-    <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Centro Histórico - La Paz</title>
+  <link rel="stylesheet" href="main.css" />
+  <link rel="stylesheet" href="destinos.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css"/>
 </head>
 <body>
 
 <div id="mi-encabezado"></div>
 
-  <script>
-    fetch('header.html')
-      .then(res => res.text())
-      .then(data => {
-        document.getElementById('mi-encabezado').innerHTML = data;
-      });
-  </script>
+<script>
+  fetch('header.html')
+    .then(res => res.text())
+    .then(data => {
+      document.getElementById('mi-encabezado').innerHTML = data;
+    });
+</script>
 
-   <section class="hero-centro" id="inicio">
-        
-        <div class="hero-texto">
-            <h1>Centro de La Paz: Historia viva entre montañas</h1>
-            <p>""Entre plazas coloniales, mercados vibrantes y callejones históricos, La Paz te cuenta su historia paso a paso"</p>
-        </div>
-    </section>
-
-  <section class="lugares-slider" id="lugares">
-    <h2>Destinos destacados</h2>
-    <div class="slider-contenedor">
-        <button class="flecha izquierda" onclick="moverTarjeta(-1)">&#10094;</button>
-
-        <div class="tarjetas-slider" id="contenedorTarjetas">
-            <div class="tarjeta">
-                <a href="#p1"> <img src="imagenes/imagenes_centro/plaza murillo.jpg" alt="plaza murillo"> </a>
-                <h3>Plaza Murillo</h3>
-                <p>El corazón político e histórico de Bolivia.</p>
-            </div>
-            <div class="tarjeta">
-               <a href="#p2">  <img src="imagenes/imagenes_centro/calle jaen.jpg" alt="calle jaen"></a>
-                <h3>Calle Jaén</h3>
-                <p>"Un viaje al pasado entre faroles coloniales, arte y leyendas paceñas.</p>
-            </div>
-            <div class="tarjeta">
-               <a href="#p3">  <img src="imagenes/imagenes_centro/mercado de las brujas.webp" alt="mercado de las brujas"></a>
-                <h3> Mercado de las Brujas y calle Linares</h3>
-                <p>Magia, tradición y cultura andina en cada esquina.</p>
-            </div>
-             <div class="tarjeta">
-                <a href="#p4"> <img src="imagenes/imagenes_centro/teleferico 1.jpg" alt="teleferico"></a>
-                <h3> Mi Teleférico</h3>
-                <p>El transporte más alto del mundo empieza en el corazón de la ciudad.</p>
-            </div>
-        </div>
-
-
-        <button class="flecha derecha" onclick="moverTarjeta(1)">&#10095;</button>
-    </div>
-    
-<section class="descripcion-coroico">
-  <div class="icono-titulo">
-
-    <h3>Centro de La Paz</h3>
+<section class="hero-centro" id="inicio">
+  <div class="hero-texto">
+    <h1>Centro de La Paz: Historia viva entre montañas</h1>
+    <p>"Entre plazas coloniales, mercados vibrantes y callejones históricos, La Paz te cuenta su historia paso a paso"</p>
   </div>
-  <p>
-Ubicado a 3.600 m s.n.m., el centro histórico de La Paz es una mezcla única de lo antiguo y lo moderno, donde calles empedradas coloniales conviven con teleféricos futuristas, mercados coloridos y edificios históricos. Recorrerlo es descubrir el alma de la ciudad
-  </p>
 </section>
+
+<section class="lugares-slider" id="lugares">
+  <h2>Destinos destacados</h2>
+  <div class="slick-slider">
+    <div class="tarjeta">
+      <a href="imagenes/imagenes_centro/plaza murillo.jpg" data-lightbox="galeria-centro" data-title="Plaza Murillo">
+        <img src="imagenes/imagenes_centro/plaza murillo.jpg" alt="Plaza Murillo">
+      </a>
+      <h3>Plaza Murillo</h3>
+      <p>El corazón político e histórico de Bolivia.</p>
+    </div>
+    <div class="tarjeta">
+      <a href="imagenes/imagenes_centro/calle jaen.jpg" data-lightbox="galeria-centro" data-title="Calle Jaén">
+        <img src="imagenes/imagenes_centro/calle jaen.jpg" alt="Calle Jaén">
+      </a>
+      <h3>Calle Jaén</h3>
+      <p>Un viaje al pasado entre faroles coloniales, arte y leyendas paceñas.</p>
+    </div>
+    <div class="tarjeta">
+      <a href="imagenes/imagenes_centro/mercado de las brujas.webp" data-lightbox="galeria-centro" data-title="Mercado de las Brujas">
+        <img src="imagenes/imagenes_centro/mercado de las brujas.webp" alt="Mercado de las Brujas">
+      </a>
+      <h3>Mercado de las Brujas</h3>
+      <p>Magia, tradición y cultura andina en cada esquina.</p>
+    </div>
+    <div class="tarjeta">
+      <a href="imagenes/imagenes_centro/teleferico 1.jpg" data-lightbox="galeria-centro" data-title="Mi Teleférico">
+        <img src="imagenes/imagenes_centro/teleferico 1.jpg" alt="Mi Teleférico">
+      </a>
+      <h3>Mi Teleférico</h3>
+      <p>El transporte más alto del mundo empieza en el corazón de la ciudad.</p>
+    </div>
+  </div>
+</section>
+
+<section class="descripcion-destino animar-entrada">
+  <h3>Centro de La Paz</h3>
+  <p>Ubicado a 3.600 m s.n.m., el centro histórico de La Paz es una mezcla única de lo antiguo y lo moderno, donde calles empedradas coloniales conviven con teleféricos futuristas, mercados coloridos y edificios históricos. Recorrerlo es descubrir el alma de la ciudad</p>
+  <button class="toggle-detalle">Ver más</button>
+  <div class="detalle-extra">
+    <p>El centro de La Paz fue declarado Patrimonio Cultural de la Humanidad por la UNESCO. Sus calles guardan siglos de historia, desde la época colonial hasta la república. Es el punto de partida ideal para cualquier recorrido turístico por la ciudad.</p>
+  </div>
+</section>
+
 <section class="revista" id="actividades">
-    <h2>¿Qué hacer en LA PAZ?</h2>
+  <h2>¿Qué hacer en LA PAZ?</h2>
 
-    <div class="bloque">
-
+  <div class="bloque animar-entrada">
     <div class="img-contenedor">
-    <a href="https://www.instagram.com/explore/locations/3703070/plaza-murillo/" target="_blank">
+      <a href="imagenes/imagenes_centro/plaza murillo 2.jpg" data-lightbox="actividades-centro" data-title="Plaza Murillo">
         <div class="img-hover">
-            <img src="imagenes/imagenes_centro/plaza murillo 2.jpg" alt="Plaza Murillo">
-            <div class="overlay">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram" class="icono-hover">
-            </div>
+          <img src="imagenes/imagenes_centro/plaza murillo 2.jpg" alt="Plaza Murillo">
+          <div class="overlay">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram" class="icono-hover">
+          </div>
         </div>
-    </a>
-</div>
-        <div class="texto">
-            <h3 id="p1"> Plaza Murillo</h3>
-            <p>Rodeada por el Palacio Quemado (sede del Gobierno), la Catedral Metropolitana y la Asamblea Legislativa, esta plaza es un ícono nacional. Aquí convergen palomas, estudiantes, turistas y la historia viva del país.
-
-Ideal para tomarse fotos, descansar y observar la vida paceña.
-
-Hay visitas guiadas al Parlamento y Catedral.
-
-Una parada obligatoria para entender la historia política de Bolivia.</p>
-        </div>
+      </a>
     </div>
+    <div class="texto">
+      <h3 id="p1">Plaza Murillo</h3>
+      <p>Rodeada por el Palacio Quemado (sede del Gobierno), la Catedral Metropolitana y la Asamblea Legislativa, esta plaza es un ícono nacional. Aquí convergen palomas, estudiantes, turistas y la historia viva del país.</p>
+      <p><strong>Ideal para:</strong> tomarse fotos, descansar y observar la vida paceña. Hay visitas guiadas al Parlamento y Catedral.</p>
+    </div>
+  </div>
+
+  <div class="bloque inverso animar-entrada">
+    <div class="img-contenedor">
+      <a href="imagenes/imagenes_centro/calle jaen 2.jpg" data-lightbox="actividades-centro" data-title="Calle Jaén">
+        <div class="img-hover">
+          <img src="imagenes/imagenes_centro/calle jaen 2.jpg" alt="Calle Jaén">
+          <div class="overlay">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram" class="icono-hover">
+          </div>
+        </div>
+      </a>
+    </div>
+    <div class="texto">
+      <h3 id="p2">Calle Jaén</h3>
+      <p>Esta calle empedrada es una de las mejor conservadas de la época colonial. Sus casas coloridas albergan museos, cafés, tiendas de arte y leyendas urbanas, como la del "Callejón del Diablo".</p>
+      <p><strong>Museos:</strong> Museo Costumbrista, Museo de Metales Preciosos, Museo del Litoral, Casa de Murillo.</p>
+    </div>
+  </div>
+
+  <div class="bloque animar-entrada">
+    <div class="img-contenedor">
+      <a href="imagenes/imagenes_centro/mercado de las brujas 2.jpg" data-lightbox="actividades-centro" data-title="Mercado de las Brujas">
+        <div class="img-hover">
+          <img src="imagenes/imagenes_centro/mercado de las brujas 2.jpg" alt="Mercado de las Brujas">
+          <div class="overlay">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram" class="icono-hover">
+          </div>
+        </div>
+      </a>
+    </div>
+    <div class="texto">
+      <h3 id="p3">Mercado de las Brujas</h3>
+      <p>Este mercado único ofrece desde amuletos, hierbas medicinales y miniaturas hasta objetos rituales usados en la cultura aymara. Es el lugar ideal para comprar recuerdos auténticos o conocer la cosmovisión andina.</p>
+      <p>Un lugar lleno de color, energía y tradición ancestral.</p>
+    </div>
+  </div>
+
+  <div class="bloque inverso animar-entrada">
+    <div class="img-contenedor">
+      <a href="imagenes/imagenes_centro/teleferico 2.jpg" data-lightbox="actividades-centro" data-title="Teleférico">
+        <div class="img-hover">
+          <img src="imagenes/imagenes_centro/teleferico 2.jpg" alt="Mi Teleférico">
+          <div class="overlay">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram" class="icono-hover">
+          </div>
+        </div>
+      </a>
+    </div>
+    <div class="texto">
+      <h3 id="p4">Mi Teleférico</h3>
+      <p>Desde aquí puedes abordar el famoso teleférico rojo, que conecta el centro con El Alto y ofrece una vista aérea espectacular de toda La Paz.</p>
+      <p><strong>Recomendado:</strong> subir en teleférico al atardecer. Puedes combinarlo con una visita al museo Tren del Cielo.</p>
+    </div>
+  </div>
+
 </section>
-    <div class="bloque inverso">
-           <div class="img-contenedor">
-    <a href="https://www.instagram.com/explore/locations/1024051513/calle-jaen-la-paz-bolivia/?locale=es_ES%2F&hl=fa" target="_blank">
-        <div class="img-hover">
-            <img src="imagenes/imagenes_centro/calle jaen 2.jpg" alt="Calle jaen">
-            <div class="overlay">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram" class="icono-hover">
-            </div>
-        </div>
-    </a>
-</div>
-        <div class="texto">
-            <h3 id="p2"> Calle Jaén</h3>
-            <p>sta calle empedrada es una de las mejor conservadas de la época colonial. Sus casas coloridas albergan museos, cafés, tiendas de arte y leyendas urbanas, como la del “Callejón del Diablo”. En pocos metros, puedes visitar:
-
-Museo Costumbrista
-
-Museo de Metales Preciosos
-
-Museo del Litoral
-
-Museo de la Casa de Murillo
-
-Perfecta para una caminata cultural y bohemia en el centro paceño.</p>
-        </div>
-    </div>
-    
-
-  <section class="revista" id="actividades">
-  
-    <div class="bloque">
-         <div class="img-contenedor">
-    <a href="https://www.instagram.com/explore/locations/240318216/mercado-de-las-brujas-la-paz/" target="_blank">
-        <div class="img-hover">
-            <img src="imagenes/imagenes_centro/mercado de las brujas 2.jpg" alt="mercado de las brujas">
-            <div class="overlay">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram" class="icono-hover">
-            </div>
-        </div>
-    </a>
-</div>
-        <div class="texto">
-            <h3 id="p3"> Mercado de las Brujas</h3>
-            <p>Este mercado único ofrece desde amuletos, hierbas medicinales y miniaturas hasta objetos rituales usados en la cultura aymara. Es el lugar ideal para comprar recuerdos auténticos o conocer la cosmovisión andina. Los comerciantes locales suelen explicar el uso de cada objeto.
-
-Un lugar lleno de color, energía y tradición ancestral.</p>
-        </div>
-    </div>
-    </section>
-
-        <div class="bloque inverso">
-         <div class="img-contenedor">
-    <a href="https://www.instagram.com/miteleferico/?hl=es-la" target="_blank">
-        <div class="img-hover">
-            <img src="imagenes/imagenes_centro/teleferico 2.jpg" alt="mirador">
-            <div class="overlay">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram" class="icono-hover">
-            </div>
-        </div>
-    </a>
-</div>
-        <div class="texto">
-            <h3 id="p4"> Teleferico</h3>
-            <p>Desde aquí puedes abordar el famoso teleférico rojo, que conecta el centro con El Alto y ofrece una vista aérea espectacular de toda La Paz. La estación está junto a la antigua estación de trenes, ahora restaurada como espacio cultural.
-
-Recomendado subir en teleférico al atardecer.
-
-Puedes combinarlo con una visita al museo Tren del Cielo.
-
-Una experiencia urbana única en Latinoamérica.</p>
-        </div>
-    </div>
-
-    <div class="bloque">
-        <img src="" alt="">
-        <div class="texto">
-            <h3></h3>
-            <p></p>
-        </div>
-    </div>
-</section>
-
-
 
 <section class="info-horizontal" id="informacion">
-    <h2>Todo lo que debes saber</h2>
-    <div class="info-filas">
-        <div class="info-item">
-            <h3>Cómo recorrerlo?</h3>
-            <p>A pie: lo mejor es caminar, ya que las distancias entre los principales puntos turísticos son cortas.
-
-También puedes usar taxis, trufis o teleféricos para conectarte con otras zonas.</p>
-        </div>
-        <div class="info-item">
-            <h3>Horarios recomendados
-</h3>
-            <p>De 9:00 a 18:00 para museos y recorridos.
-
-Noche: muchas calles están bien iluminadas, pero se recomienda precaución y estar en grupo.</p>
-        </div>
-        <div class="info-item">
-            <h3>Recomendaciones</h3>
-            <p>Llevar ropa cómoda, agua y protector solar (aunque haga frío, el sol es fuerte).
-
-Tener cuidado con objetos de valor en zonas muy concurridas.
-
-Contratar guías locales si deseas una experiencia más enriquecedora.
-
-</p>
-        </div>
+  <h2>Todo lo que debes saber</h2>
+  <div class="info-filas">
+    <div class="info-item">
+      <h3>¿Cómo recorrerlo?</h3>
+      <p>A pie: lo mejor es caminar, ya que las distancias entre los principales puntos turísticos son cortas. También puedes usar taxis, trufis o teleféricos para conectarte con otras zonas.</p>
     </div>
+    <div class="info-item">
+      <h3>Horarios recomendados</h3>
+      <p>De 9:00 a 18:00 para museos y recorridos. Noche: muchas calles están bien iluminadas, pero se recomienda precaución y estar en grupo.</p>
+    </div>
+    <div class="info-item">
+      <h3>Recomendaciones</h3>
+      <p>Llevar ropa cómoda, agua y protector solar (aunque haga frío, el sol es fuerte). Tener cuidado con objetos de valor en zonas muy concurridas. Contratar guías locales si deseas una experiencia más enriquecedora.</p>
+    </div>
+  </div>
 </section>
-
-
 
 <div id="mi-footer"></div>
 
@@ -219,29 +177,12 @@ Contratar guías locales si deseas una experiencia más enriquecedora.
     });
 </script>
 
-<script async src="//www.instagram.com/embed.js"></script>
+<button class="scroll-top" title="Volver arriba">&#8593;</button>
 
-
-<script>
-let desplazamientoTarjeta = 0;
-const contenedorTarjetas = document.getElementById('contenedorTarjetas');
-
-function moverTarjeta(direccion) {
-    const ancho = contenedorTarjetas.querySelector('.tarjeta').offsetWidth + 20; // 300px + gap
-    desplazamientoTarjeta += direccion * ancho;
-
-    const maxScroll = contenedorTarjetas.scrollWidth - contenedorTarjetas.clientWidth;
-    if (desplazamientoTarjeta < 0) desplazamientoTarjeta = 0;
-    if (desplazamientoTarjeta > maxScroll) desplazamientoTarjeta = maxScroll;
-
-    contenedorTarjetas.scrollTo({
-        left: desplazamientoTarjeta,
-        behavior: 'smooth'
-    });
-}
-</script>
-
-
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
+<script src="script.js"></script>
 
 </body>
 </html>

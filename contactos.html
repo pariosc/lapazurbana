@@ -4,9 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Contacto - LaPazUrbanaTravel</title>
-  <link rel="stylesheet" href="fondo.css" />
-  <!--bootstrap-->
-  
+  <link rel="stylesheet" href="main.css" />
+  <link rel="stylesheet" href="destinos.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css"/>
 </head>
 
 <body>
@@ -19,96 +20,118 @@
         document.getElementById('mi-encabezado').innerHTML = data;
       });
   </script>
+
   <div class="sec-1">
-    <img src="imagenes/imagenes_centro/centro2.jpeg" width="220px" alt="Centro de La Paz" />
-    <img src="imagenes/imagenes index/killikilli.jpg" width="220px" alt="Mirador Killi Killi" />
-    <img src="imagenes/imagenes_centro/teleferico 1.jpg" width="220px" alt="Teleférico" />
-    <img src="imagenes/imagenes_centro/plaza murillo.jpg" width="220px" alt="Plaza Murillo" />
-    <img src="imagenes/valle de luna.jpg" width="220px" alt="Valle de la Luna" />
-    <img src="imagenes/valle de la luna noche.jpg" width="220px" alt="Valle de la Luna noche" />
+    <a href="imagenes/imagenes_centro/centro2.jpeg" data-lightbox="galeria-contacto" data-title="Centro de La Paz">
+      <img src="imagenes/imagenes_centro/centro2.jpeg" alt="Centro de La Paz" />
+    </a>
+    <a href="imagenes/imagenes index/killikilli.jpg" data-lightbox="galeria-contacto" data-title="Mirador Killi Killi">
+      <img src="imagenes/imagenes index/killikilli.jpg" alt="Mirador Killi Killi" />
+    </a>
+    <a href="imagenes/imagenes_centro/teleferico 1.jpg" data-lightbox="galeria-contacto" data-title="Teleférico">
+      <img src="imagenes/imagenes_centro/teleferico 1.jpg" alt="Teleférico" />
+    </a>
+    <a href="imagenes/imagenes_centro/plaza murillo.jpg" data-lightbox="galeria-contacto" data-title="Plaza Murillo">
+      <img src="imagenes/imagenes_centro/plaza murillo.jpg" alt="Plaza Murillo" />
+    </a>
+    <a href="imagenes/valle de luna.jpg" data-lightbox="galeria-contacto" data-title="Valle de la Luna">
+      <img src="imagenes/valle de luna.jpg" alt="Valle de la Luna" />
+    </a>
+    <a href="imagenes/valle de la luna noche.jpg" data-lightbox="galeria-contacto" data-title="Valle de la Luna noche">
+      <img src="imagenes/valle de la luna noche.jpg" alt="Valle de la Luna noche" />
+    </a>
   </div>
 
+  <div class="form-section animar-entrada">
+    <h2>LLENA EL FORMULARIO</h2>
+    <form action="#" method="POST">
+      <div class="form-group">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" name="nombre" type="text" placeholder="Ingrese su nombre" required />
+      </div>
 
+      <div class="form-group">
+        <label for="telefono">Teléfono</label>
+        <input id="telefono" name="telefono" type="tel" placeholder="Ingrese su número de teléfono" pattern="[0-9]+" required />
+      </div>
 
-  <h1 style="text-align: center;">LLENA EL FORMULARIO</h1>
+      <div class="form-group">
+        <label for="email">Correo electrónico</label>
+        <input id="email" name="email" type="email" placeholder="Ingrese su correo electrónico" required />
+      </div>
 
-  <form action="#" method="POST">
-  <label for="nombre">Nombre</label>
-  <input id="nombre" name="nombre" type="text" placeholder="Ingrese su nombre" required />
+      <div class="form-group">
+        <label for="destino-select">Destino deseado</label>
+        <select id="destino-select" name="destino" required>
+          <option value="" disabled selected>Seleccione un destino</option>
+          <option value="centro_historico">Centro Histórico + Killi Killi</option>
+          <option value="teleferico">Teleférico + San Francisco</option>
+          <option value="valle_de_la_luna">Valle de la Luna</option>
+        </select>
+      </div>
 
-  <label for="telefono">Teléfono</label>
-  <input id="telefono" name="telefono" type="tel" placeholder="Ingrese su número de teléfono" pattern="[0-9]+" required />
+      <div class="form-group">
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" name="mensaje" rows="5" placeholder="Ingrese un mensaje opcional..."></textarea>
+      </div>
 
-  <label for="email">Correo electrónico</label>
-  <input id="email" name="email" type="email" placeholder="Ingrese su correo electrónico" required />
+      <button type="submit" class="btn-submit">Reservar</button>
+    </form>
+  </div>
 
-  <label for="destino">Destino deseado</label>
-  <select id="destino" name="destino" required>
-    <option value="" disabled selected>Seleccione un destino</option>
-    <option value="centro_historico">Centro Histórico + Killi Killi</option>
-    <option value="teleferico">Teleférico + San Francisco</option>
-    <option value="valle_de_la_luna">Valle de la Luna</option>
-  </select>
+  <div class="form-mensaje"></div>
 
-  <label for="mensaje">Mensaje</label>
-  <textarea id="mensaje" name="mensaje" rows="5" placeholder="Ingrese un mensaje opcional..."></textarea>
+  <div class="sec-2 animar-entrada">
+    <div class="contacto-redes">
+      <h2>REALIZA TU RESERVA PARA TU VIAJE</h2>
+      <h2>Contacto para consultas</h2>
 
-  <input type="submit" value="Reservar" />
-</form>
-
- <div class="sec-2">
-  <div class="contacto-redes">
-    <h2>REALIZA TU RESERVA PARA TU VIAJE</h2>
-    <h2>Contacto para consultas</h2>
-
-    <div class="iconos-redes">
-      <a href="https://wa.me/59174267707" target="_blank" title="Escríbenos por WhatsApp">
-        <img src="imagenes/whatsapp.png" alt="WhatsApp" />
-      </a>
-
-      <a href="https://www.facebook.com/updsLPZ" target="_blank" title="Visítanos en Facebook">
-        <img src="imagenes/Facebook1.png" alt="Facebook" />
-      </a>
-
-      <a href="https://www.instagram.com" target="_blank" title="Síguenos en Instagram">
-        <img src="imagenes/Instagram.png" alt="Instagram" />
-      </a>
-
-      <a href="https://www.tiktok.com" target="_blank" title="Míranos en TikTok">
-        <img src="imagenes/Tiktok.png" alt="TikTok" />
-      </a>
+      <div class="iconos-redes">
+        <a href="https://wa.me/59174267707" target="_blank" title="Escríbenos por WhatsApp">
+          <img src="imagenes/whatsapp.png" alt="WhatsApp" />
+        </a>
+        <a href="https://www.facebook.com/updsLPZ" target="_blank" title="Visítanos en Facebook">
+          <img src="imagenes/Facebook1.png" alt="Facebook" />
+        </a>
+        <a href="https://www.instagram.com" target="_blank" title="Síguenos en Instagram">
+          <img src="imagenes/Instagram.png" alt="Instagram" />
+        </a>
+        <a href="https://www.tiktok.com" target="_blank" title="Míranos en TikTok">
+          <img src="imagenes/Tiktok.png" alt="TikTok" />
+        </a>
+      </div>
     </div>
   </div>
 
-</div>
-    <div style="text-align: right;">
-      <iframe 
-  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3827.255841158133!2d-68.12513439999999!3d-16.5036489!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x915f2066540d5ceb%3A0x643721d1c13d4b2c!2sUniversidad%20Privada%20Domingo%20Savio!5e0!3m2!1ses-419!2sbo!4v1720118410432!5m2!1ses-419!2sbo" 
-  width="400" 
-  height="250" 
-  style="border:0;" 
-  allowfullscreen="" 
-  loading="lazy" 
-  referrerpolicy="no-referrer-when-downgrade">
-</iframe>
-
-    </div>
+  <div class="mapa-container">
+    <iframe 
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3827.255841158133!2d-68.12513439999999!3d-16.5036489!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x915f2066540d5ceb%3A0x643721d1c13d4b2c!2sUniversidad%20Privada%20Domingo%20Savio!5e0!3m2!1ses-419!2sbo!4v1720118410432!5m2!1ses-419!2sbo" 
+      loading="lazy" 
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
   </div>
 
-  <p style="text-align:center;">En <strong>LEOS TOURS</strong> sabemos que un viaje es más que un simple destino: es una experiencia que deja huella en el alma.</p>
-  <p style="text-align:center;">Déjanos llevarte de la mano hacia nuevos horizontes, donde vivirás momentos únicos junto a tus seres queridos.</p>
-  <p style="text-align:center;">Llena el formulario para nuestros próximos destinos:</p>
+  <p style="text-align:center; padding:10px 20px; color:#555;">
+    En <strong>LEOS TOURS</strong> sabemos que un viaje es más que un simple destino: es una experiencia que deja huella en el alma.<br>
+    Déjanos llevarte de la mano hacia nuevos horizontes, donde vivirás momentos únicos junto a tus seres queridos.<br>
+    Llena el formulario para nuestros próximos destinos:
+  </p>
 
- 
+  <div id="mi-footer"></div>
 
-<div id="mi-footer"></div>
+  <script>
+    fetch('footer.html')
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById('mi-footer').innerHTML = data;
+      });
+  </script>
 
-<script>
-  fetch('footer.html')
-    .then(res => res.text())
-    .then(data => {
-      document.getElementById('mi-footer').innerHTML = data;
-    });
-</script>
+  <button class="scroll-top" title="Volver arriba">&#8593;</button>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
