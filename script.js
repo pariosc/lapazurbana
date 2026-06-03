@@ -1,33 +1,30 @@
 $(document).ready(function () {
+  var currentPage = window.location.pathname.split('/').pop() || 'index.html';
+
+  function updateActiveNav() {
+    $('.navbar .nav-link').removeClass('active').removeAttr('aria-current');
+
+    $('.navbar .nav-link').each(function () {
+      var href = $(this).attr('href');
+      if (href === currentPage) {
+        $(this).addClass('active').attr('aria-current', 'page');
+      }
+    });
+  }
+
+  window.updateActiveNav = updateActiveNav;
 
   // ============================================================
   // BOM MANIPULATION: Detectar página activa para el navbar
   // ============================================================
-  var currentPage = window.location.pathname.split('/').pop() || 'index.html';
-  $('.nav-menu a').each(function () {
-    var href = $(this).attr('href');
-    if (href === currentPage) {
-      $(this).addClass('active');
-    }
-  });
+  updateActiveNav();
 
   // ============================================================
-  // BOM + DOM: Navbar hide/show on scroll (ocultar al bajar, mostrar al subir)
+  // BOM: Scroll to top button visibility
   // ============================================================
-  var lastScroll = 0;
-  var $navbar = $('.navbar');
-
   $(window).on('scroll', function () {
     var currentScroll = $(this).scrollTop();
 
-    if (currentScroll > lastScroll && currentScroll > 100) {
-      $navbar.addClass('nav-hidden');
-    } else {
-      $navbar.removeClass('nav-hidden');
-    }
-    lastScroll = currentScroll;
-
-    // BOM: Scroll to top button visibility
     if (currentScroll > 300) {
       $('.scroll-top').fadeIn(300);
     } else {
@@ -43,48 +40,26 @@ $(document).ready(function () {
   });
 
   // ============================================================
-  // DOM + jQuery EFFECTS: Navbar toggle (hamburger menu)
-  // ============================================================
-  $('.nav-toggle').on('click', function () {
-    $(this).toggleClass('active');
-    $('.nav-menu').slideToggle(300);
-  });
-
-  // Cerrar menú al hacer clic en un enlace
-  $('.nav-menu a').on('click', function () {
-    $('.nav-toggle').removeClass('active');
-    $('.nav-menu').slideUp(300);
+  // Cerrar el menú de Bootstrap al hacer clic en un enlace móvil
+  $(document).on('click', '.navbar .nav-link', function () {
+    var navbarCollapse = document.getElementById('mainNavbar');
+    if (navbarCollapse && window.bootstrap) {
+      var collapse = bootstrap.Collapse.getOrCreateInstance(navbarCollapse, { toggle: false });
+      collapse.hide();
+    }
   });
 
   // ============================================================
   // BOM: Window resize - reset navbar style on desktop
   // ============================================================
   $(window).on('resize', function () {
-    if ($(window).width() > 768) {
-      $('.nav-menu').removeAttr('style');
-      $('.nav-toggle').removeClass('active');
+    if ($(window).width() > 992) {
+      var navbarCollapse = document.getElementById('mainNavbar');
+      if (navbarCollapse && window.bootstrap) {
+        bootstrap.Collapse.getOrCreateInstance(navbarCollapse, { toggle: false }).hide();
+      }
     }
   });
-
-  // ============================================================
-  // SLICK SLIDER: Inicializar en páginas de destino
-  // ============================================================
-  if ($('.slick-slider').length) {
-    $('.slick-slider').slick({
-      slidesToShow: 3,
-      slidesToScroll: 1,
-      autoplay: true,
-      autoplaySpeed: 4000,
-      dots: true,
-      arrows: true,
-      prevArrow: '<button class="slick-prev" aria-label="Anterior">&#10094;</button>',
-      nextArrow: '<button class="slick-next" aria-label="Siguiente">&#10095;</button>',
-      responsive: [
-        { breakpoint: 992, settings: { slidesToShow: 2 } },
-        { breakpoint: 576, settings: { slidesToShow: 1 } }
-      ]
-    });
-  }
 
   // ============================================================
   // DATATABLES: Inicializar en LugaresVisitar.html
@@ -97,6 +72,28 @@ $(document).ready(function () {
       pageLength: 5,
       lengthMenu: [[5, 10, 25, -1], [5, 10, 25, "Todos"]],
       order: [[0, 'asc']]
+    });
+  }
+
+  // ============================================================
+  // SLICK SLIDER: Carruseles de destinos
+  // ============================================================
+  if ($('.slick-slider').length && $.fn.slick) {
+    $('.slick-slider').slick({
+      slidesToShow: 3,
+      slidesToScroll: 1,
+      infinite: true,
+      autoplay: true,
+      autoplaySpeed: 2000,
+      speed: 600,
+      dots: true,
+      arrows: true,
+      prevArrow: '<button class="slick-prev" aria-label="Anterior">&#10094;</button>',
+      nextArrow: '<button class="slick-next" aria-label="Siguiente">&#10095;</button>',
+      responsive: [
+        { breakpoint: 992, settings: { slidesToShow: 2 } },
+        { breakpoint: 576, settings: { slidesToShow: 1 } }
+      ]
     });
   }
 
@@ -124,27 +121,6 @@ $(document).ready(function () {
       'imageFadeDuration': 300
     });
   }
-
-  // ============================================================
-  // jQuery EFFECTS: hide() / show() / toggle()
-  // ============================================================
-  // Toggle info extra en paquetes turísticos
-  $(document).on('click', '.toggle-info', function () {
-    var $extra = $(this).closest('.paquete-body').find('.info-extra');
-    $extra.slideToggle(400);
-    $(this).text(function (i, text) {
-      return text === 'Ver más detalles' ? 'Ocultar detalles' : 'Ver más detalles';
-    });
-  });
-
-  // Toggle detalles en páginas de destino
-  $(document).on('click', '.toggle-detalle', function () {
-    var $detalle = $(this).closest('.texto').find('.detalle-extra');
-    $detalle.slideToggle(400);
-    $(this).text(function (i, text) {
-      return text === 'Ver más' ? 'Ver menos' : 'Ver más';
-    });
-  });
 
   // ============================================================
   // jQuery EFFECTS: fadeIn() / fadeOut()

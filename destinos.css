@@ -47,8 +47,10 @@ a {
 .hero-valle,
 .hero-sanfrancisco,
 .hero-killikilli,
-.hero-teleferico {
-  height: 100vh;
+.hero-teleferico,
+.hero-miradores,
+.hero-museos {
+  min-height: 100vh;
   background-size: cover;
   background-position: center;
   display: flex;
@@ -73,6 +75,12 @@ a {
 }
 .hero-teleferico {
   background-image: url('imagenes/imagenes_teleferico/teleferico_portada.jpg');
+}
+.hero-miradores {
+  background-image: url('imagenes/imagenes_killikilli/killikilli_portada.jpg');
+}
+.hero-museos {
+  background-image: url('imagenes/imagenes_centro/plaza murillo.jpg');
 }
 
 .hero-texto {
@@ -117,15 +125,6 @@ a {
   border-radius: 2px;
 }
 
-.slick-slider {
-  max-width: 1100px;
-  margin: 0 auto;
-}
-
-.slick-slide {
-  padding: 10px;
-}
-
 .tarjeta {
   background: var(--white);
   border-radius: var(--radius);
@@ -157,13 +156,36 @@ a {
   color: var(--text-light);
 }
 
-.slick-prev, .slick-next {
+.slick-slider {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.slick-list {
+  margin: 0 -24px;
+}
+
+.slick-slide {
+  padding: 0 24px;
+}
+
+.slick-slide > div {
+  height: 100%;
+}
+
+.slick-slider .tarjeta {
+  height: 100%;
+}
+
+.slick-prev,
+.slick-next {
   z-index: 1;
   width: 45px;
   height: 45px;
 }
 
-.slick-prev:before, .slick-next:before {
+.slick-prev:before,
+.slick-next:before {
   font-size: 35px;
   color: var(--primary);
   opacity: 0.8;
@@ -184,6 +206,84 @@ a {
 
 .slick-dots li.slick-active button:before {
   color: var(--accent);
+}
+
+.lp-carousel {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-bottom: 3rem;
+}
+
+.lp-carousel .carousel-item {
+  padding: 10px 0 2rem;
+}
+
+.lp-carousel .carousel-indicators {
+  bottom: -0.5rem;
+}
+
+.lp-carousel .carousel-indicators [data-bs-target] {
+  background-color: var(--primary);
+}
+
+.lp-carousel .carousel-control-prev,
+.lp-carousel .carousel-control-next {
+  width: 10%;
+}
+
+.lp-carousel .carousel-control-prev-icon,
+.lp-carousel .carousel-control-next-icon {
+  background-color: rgba(0, 20, 73, 0.82);
+  border-radius: 999px;
+  background-size: 55% 55%;
+  width: 3rem;
+  height: 3rem;
+}
+
+.lp-carousel .carousel-control-prev-icon {
+  background-position: center;
+}
+
+.lp-carousel .tarjeta {
+  max-width: 760px;
+  width: 100%;
+  margin: 0 auto;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbfc 100%);
+  box-shadow: 0 18px 40px rgba(0, 20, 73, 0.12);
+  transform: translateY(0);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.lp-carousel .tarjeta:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 50px rgba(0, 20, 73, 0.16);
+}
+
+.lp-carousel .tarjeta a {
+  display: block;
+}
+
+.lp-carousel .tarjeta img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+
+.lp-carousel .tarjeta h3 {
+  margin: 0;
+  padding: 1rem 1.25rem 0.35rem;
+  color: var(--primary);
+}
+
+.lp-carousel .tarjeta p {
+  padding: 0 1.25rem 1.25rem;
+  margin: 0;
 }
 
 /* ===== DESCRIPTION SECTION ===== */
@@ -312,26 +412,8 @@ a {
   white-space: pre-line;
 }
 
-/* Toggle details button */
-.toggle-detalle {
-  background: var(--primary-light);
-  color: var(--white);
-  border: none;
-  padding: 8px 20px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: 600;
-  font-size: 0.9rem;
-  transition: var(--transition);
-  margin-top: 10px;
-}
-
-.toggle-detalle:hover {
-  background: var(--primary);
-}
-
 .detalle-extra {
-  display: none;
+  display: block;
   margin-top: 15px;
   padding: 15px;
   background: #f0f8f9;
@@ -572,6 +654,17 @@ a {
     padding-top: 60px;
   }
 
+  .hero-centro,
+  .hero-valle,
+  .hero-sanfrancisco,
+  .hero-killikilli,
+  .hero-teleferico,
+  .hero-miradores,
+  .hero-museos {
+    min-height: 75vh;
+    padding: 5rem 1rem 2rem;
+  }
+
   .hero-texto {
     padding: 25px;
   }
@@ -583,9 +676,6 @@ a {
   .hero-texto p {
     font-size: 0.95rem;
   }
-
-  .slick-prev { left: 5px; }
-  .slick-next { right: 5px; }
 
   .bloque {
     flex-direction: column !important;
@@ -620,5 +710,14 @@ a {
   .form-section {
     margin: 20px 15px;
     padding: 20px;
+  }
+
+  .tabla-paquetes-section {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .table-responsive {
+    -webkit-overflow-scrolling: touch;
   }
 }
