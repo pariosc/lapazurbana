@@ -123,22 +123,80 @@ $(document).ready(function () {
   }
 
   // ============================================================
-  // jQuery EFFECTS: fadeIn() / fadeOut()
+  // FORMULARIO: Envío a API PHP (o simulación offline)
   // ============================================================
-  // Form submit - mostrar mensaje con fadeIn
   $('.form-section form').on('submit', function (e) {
     e.preventDefault();
+    var $form = $(this);
     var $mensaje = $('.form-mensaje');
+    var $btn = $form.find('button[type="submit"]');
 
     $mensaje.removeClass('success error').hide();
+    $btn.prop('disabled', true).text('Enviando...');
 
-    // Simular envío
-    $mensaje
-      .addClass('success')
-      .html('<span>&#10003;</span> Reserva enviada con éxito. Nos pondremos en contacto pronto.')
-      .fadeIn(500)
-      .delay(4000)
-      .fadeOut(500);
+    // Construir payload
+    var data = {
+      cliente: {
+        nombre:   $form.find('#nombre').val(),
+        telefono: $form.find('#telefono').val(),
+        email:    $form.find('#email').val()
+      },
+      items: [],
+      mensaje: $form.find('#mensaje').val()
+    };
+
+    // Recuperar items del checkout si existen
+    var checkoutData = sessionStorage.getItem('lapaz_checkout');
+    if (checkoutData) {
+      try {
+        var items = JSON.parse(checkoutData);
+        for (var ci = 0; ci < items.length; ci++) {
+          data.items.push({
+            id_paquete: items[ci].id,
+            cantidad:   items[ci].cantidad,
+            precio:     items[ci].precio
+          });
+        }
+      } catch (e) {}
+    }
+
+    // Intentar POST a la API
+    $.ajax({
+      url: '/api/reservas',
+      method: 'POST',
+      contentType: 'application/json',
+      data: JSON.stringify(data),
+      timeout: 5000,
+      success: function (res) {
+        sessionStorage.removeItem('lapaz_checkout');
+        localStorage.removeItem('lapaz_carrito');
+        $mensaje
+          .addClass('success')
+          .html('<span>&#10003;</span> Reserva registrada con éxito. Nos pondremos en contacto pronto.')
+          .fadeIn(500);
+        $form[0].reset();
+        if (window.carrito) {
+          window.carrito.items = [];
+          window.carrito.guardar();
+          window.carrito.actualizarUI();
+        }
+      },
+      error: function () {
+        // Fallback offline: guardar en localStorage
+        var pendientes = JSON.parse(localStorage.getItem('lapaz_pendientes') || '[]');
+        pendientes.push({ fecha: new Date().toISOString(), datos: data });
+        localStorage.setItem('lapaz_pendientes', JSON.stringify(pendientes));
+        $mensaje
+          .addClass('success')
+          .html('<span>&#10003;</span> Reserva guardada localmente. Se enviar\u00e1 cuando el servidor est\u00e9 disponible.')
+          .fadeIn(500);
+        $form[0].reset();
+      },
+      complete: function () {
+        $btn.prop('disabled', false).text('Reservar');
+        setTimeout(function () { $mensaje.fadeOut(500); }, 5000);
+      }
+    });
   });
 
   // ============================================================
@@ -236,6 +294,371 @@ $(document).ready(function () {
         '&#9888; No hay conexión a Internet. El formulario se enviará cuando vuelva a conectarse.' +
         '</div>'
       );
+    }
+  }
+
+  // ============================================================
+  // CARRITO DE RESERVAS - Módulo completo
+  // ============================================================
+
+  var carrito = {
+    items: [],
+
+    // Cargar del localStorage
+    cargar: function () {
+      try {
+        var data = localStorage.getItem('lapaz_carrito');
+        this.items = data ? JSON.parse(data) : [];
+      } catch (e) {
+        this.items = [];
+      }
+    },
+
+    // Guardar en localStorage
+    guardar: function () {
+      localStorage.setItem('lapaz_carrito', JSON.stringify(this.items));
+    },
+
+    // Agregar ítem
+    agregar: function (paquete) {
+      var existente = this.items.find(function (i) { return i.id === paquete.id; });
+      if (existente) {
+        existente.cantidad += paquete.cantidad || 1;
+      } else {
+        this.items.push({
+          id:       paquete.id,
+          nombre:   paquete.nombre,
+          precio:   paquete.precio,
+          imagen:   paquete.imagen || '',
+          cantidad: paquete.cantidad || 1
+        });
+      }
+      this.guardar();
+      this.actualizarUI();
+      this.mostrarToast(paquete.nombre + ' agregado al carrito', 'success');
+    },
+
+    // Quitar ítem
+    quitar: function (id) {
+      this.items = this.items.filter(function (i) { return i.id !== id; });
+      this.guardar();
+      this.actualizarUI();
+    },
+
+    // Cambiar cantidad
+    cambiarCantidad: function (id, delta) {
+      var item = this.items.find(function (i) { return i.id === id; });
+      if (!item) return;
+      item.cantidad += delta;
+      if (item.cantidad <= 0) {
+        this.quitar(id);
+        return;
+      }
+      this.guardar();
+      this.actualizarUI();
+    },
+
+    // Vaciar carrito
+    vaciar: function () {
+      this.items = [];
+      this.guardar();
+      this.actualizarUI();
+    },
+
+    // Total
+    total: function () {
+      return this.items.reduce(function (sum, i) { return sum + (i.precio * i.cantidad); }, 0);
+    },
+
+    // Mostrar toast
+    mostrarToast: function (mensaje, tipo) {
+      tipo = tipo || 'info';
+      var iconos = { success: '&#10003;', error: '&#10007;', info: '&#8505;' };
+      var $toast = $(
+        '<div class="toast-notification toast-' + tipo + '">' +
+          '<span class="toast-icon">' + (iconos[tipo] || '&#8505;') + '</span>' +
+          '<span class="toast-text">' + mensaje + '</span>' +
+          '<button class="toast-close-btn">&times;</button>' +
+        '</div>'
+      );
+      $('#toastContainer').append($toast);
+
+      setTimeout(function () {
+        $toast.addClass('toast-out');
+        setTimeout(function () { $toast.remove(); }, 400);
+      }, 3500);
+
+      $toast.on('click', '.toast-close-btn', function () {
+        $toast.addClass('toast-out');
+        setTimeout(function () { $toast.remove(); }, 400);
+      });
+    },
+
+    // Actualizar la UI del panel y el badge
+    actualizarUI: function () {
+      var totalItems = this.items.reduce(function (sum, i) { return sum + i.cantidad; }, 0);
+      var $badge = $('#cartCount');
+      $badge.text(totalItems);
+      if (totalItems > 0) {
+        $badge.addClass('pulse');
+        setTimeout(function () { $badge.removeClass('pulse'); }, 400);
+      }
+
+      var $items = $('#cartItems');
+      var $footer = $('#cartFooter');
+
+      if (totalItems === 0) {
+        $items.html(
+          '<div class="cart-empty">' +
+            '<svg width="48" height="48" fill="rgba(255,255,255,0.3)" viewBox="0 0 16 16">' +
+              '<path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l1.313 7h8.17l1.313-7H3.102zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/>' +
+            '</svg>' +
+            '<p class="mt-2 mb-0">Tu carrito está vacío</p>' +
+            '<small>Agrega paquetes desde la sección de Paquetes Turísticos</small>' +
+          '</div>'
+        );
+        $footer.hide();
+        return;
+      }
+
+      $footer.show();
+      var html = '';
+      for (var i = 0; i < this.items.length; i++) {
+        var item = this.items[i];
+        var imgSrc = item.imagen || 'imagenes/imagenes_centro/centro2.jpeg';
+        html +=
+          '<div class="cart-item" data-id="' + item.id + '">' +
+            '<img class="cart-item-img" src="' + imgSrc + '" alt="' + item.nombre + '" loading="lazy">' +
+            '<div class="cart-item-info">' +
+              '<h6>' + item.nombre + '</h6>' +
+              '<small>Bs. ' + item.precio.toFixed(2) + ' c/u</small>' +
+              '<div class="cart-item-qty">' +
+                '<button class="btn-qty-minus" data-id="' + item.id + '">-</button>' +
+                '<span>' + item.cantidad + '</span>' +
+                '<button class="btn-qty-plus" data-id="' + item.id + '">+</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="cart-item-right">' +
+              '<span class="item-precio">Bs. ' + (item.precio * item.cantidad).toFixed(2) + '</span>' +
+              '<button class="btn-item-remove" data-id="' + item.id + '" title="Eliminar">&times;</button>' +
+            '</div>' +
+          '</div>';
+      }
+      $items.html(html);
+
+      $('#cartTotal').text('Bs. ' + this.total().toFixed(2));
+    }
+  };
+
+  // Inicializar carrito
+  carrito.cargar();
+  carrito.actualizarUI();
+
+  // ============================================================
+  // EVENTOS: Carrito toggle
+  // ============================================================
+  $(document).on('click', '#cartToggle', function () {
+    $('#cartPanel').addClass('open');
+    $('#cartOverlay').addClass('show');
+    $('body').css('overflow', 'hidden');
+  });
+
+  function cerrarCarrito() {
+    $('#cartPanel').removeClass('open');
+    $('#cartOverlay').removeClass('show');
+    $('body').css('overflow', '');
+  }
+
+  $(document).on('click', '#cartClose', cerrarCarrito);
+  $(document).on('click', '#cartOverlay', cerrarCarrito);
+
+  // Escape key
+  $(document).on('keydown', function (e) {
+    if (e.key === 'Escape' && $('#cartPanel').hasClass('open')) {
+      cerrarCarrito();
+    }
+  });
+
+  // ============================================================
+  // EVENTOS: Carrito cantidad +/- y eliminar
+  // ============================================================
+  $(document).on('click', '.btn-qty-plus', function () {
+    var id = parseInt($(this).data('id'), 10);
+    carrito.cambiarCantidad(id, 1);
+  });
+
+  $(document).on('click', '.btn-qty-minus', function () {
+    var id = parseInt($(this).data('id'), 10);
+    carrito.cambiarCantidad(id, -1);
+  });
+
+  $(document).on('click', '.btn-item-remove', function () {
+    var id = parseInt($(this).data('id'), 10);
+    carrito.quitar(id);
+  });
+
+  // ============================================================
+  // EVENTO: Botón "Agregar al carrito" en paquetes
+  // ============================================================
+  $(document).on('click', '.btn-add-cart', function () {
+    var $btn = $(this);
+    var paquete = {
+      id:       parseInt($btn.data('id'), 10),
+      nombre:   $btn.data('nombre'),
+      precio:   parseFloat($btn.data('precio')),
+      imagen:   $btn.data('imagen') || '',
+      cantidad: 1
+    };
+    carrito.agregar(paquete);
+
+    // Feedback visual en el botón
+    var textoOriginal = $btn.html();
+    $btn.html('&#10003; Agregado');
+    $btn.addClass('btn-ripple');
+    setTimeout(function () {
+      $btn.html(textoOriginal);
+      $btn.removeClass('btn-ripple');
+    }, 1200);
+  });
+
+  // ============================================================
+  // EVENTO: Checkout - ir a formulario de reserva
+  // ============================================================
+  $(document).on('click', '#cartCheckout', function () {
+    if (carrito.items.length === 0) {
+      carrito.mostrarToast('El carrito está vacío', 'error');
+      return;
+    }
+
+    // Guardar datos para la página de reserva
+    sessionStorage.setItem('lapaz_checkout', JSON.stringify(carrito.items));
+    cerrarCarrito();
+    window.location.href = 'contactos.html';
+  });
+
+  // ============================================================
+  // PARALLAX: Efecto de parallax en hero-home
+  // ============================================================
+  if ($('.hero-home').length && $(window).width() > 768) {
+    $(window).on('scroll', function () {
+      var scrollPos = $(this).scrollTop();
+      $('.hero-home').css('background-position-y', -scrollPos * 0.35 + 'px');
+    });
+  }
+
+  // ============================================================
+  // COUNTER: Animación de contador numérico
+  // ============================================================
+  function animarContador($el, objetivo, duracion) {
+    duracion = duracion || 1500;
+    var inicio = 0;
+    var paso = Math.ceil(objetivo / (duracion / 16));
+    var $display = $el;
+
+    function actualizar() {
+      inicio += paso;
+      if (inicio >= objetivo) {
+        $display.text(objetivo);
+        return;
+      }
+      $display.text(inicio);
+      requestAnimationFrame(actualizar);
+    }
+    actualizar();
+  }
+
+  // Detectar contadores en vista
+  var contadoresAnimados = false;
+  function verificarContadores() {
+    if (contadoresAnimados) return;
+    $('.contador-auto').each(function () {
+      var $el = $(this);
+      var top = $el.offset().top;
+      var scrollBottom = $(window).scrollTop() + $(window).height();
+      if (top < scrollBottom - 50) {
+        contadoresAnimados = true;
+        animarContador($el, parseInt($el.data('objetivo'), 10) || 100, 1500);
+      }
+    });
+  }
+
+  $(window).on('scroll', verificarContadores);
+  verificarContadores();
+
+  // ============================================================
+  // RIPPLE: Efecto ripple en botones
+  // ============================================================
+  $(document).on('click', '.btn-reserva, .btn-add-cart', function (e) {
+    var $btn = $(this);
+    var rect = $btn[0].getBoundingClientRect();
+    var size = Math.max(rect.width, rect.height);
+    var x = e.clientX - rect.left - size / 2;
+    var y = e.clientY - rect.top - size / 2;
+
+    var $ripple = $('<span class="ripple-effect"></span>');
+    $ripple.css({
+      width: size + 'px',
+      height: size + 'px',
+      left: x + 'px',
+      top: y + 'px'
+    });
+    $btn.css('position', 'relative').append($ripple);
+    setTimeout(function () { $ripple.remove(); }, 600);
+  });
+
+  // ============================================================
+  // SHAKE: Efecto shake en formularios con error
+  // ============================================================
+  $(document).on('click', '.form-section form button[type="submit"]', function (e) {
+    var $form = $(this).closest('form');
+    var $inputs = $form.find('input, textarea, select');
+    var valido = true;
+
+    $inputs.each(function () {
+      if ($(this).prop('required') && !$(this).val().trim()) {
+        valido = false;
+        $(this).addClass('shake');
+        setTimeout(function () { $(this).removeClass('shake'); }.bind(this), 500);
+      }
+    });
+
+    if (!valido) {
+      e.preventDefault();
+      carrito.mostrarToast('Completa todos los campos requeridos', 'error');
+    }
+  });
+
+  // ============================================================
+  // RECUPERAR CARRITO en contactos.html (checkout flow)
+  // ============================================================
+  if (currentPage === 'contactos.html') {
+    var checkoutData = sessionStorage.getItem('lapaz_checkout');
+    if (checkoutData) {
+      try {
+        var items = JSON.parse(checkoutData);
+        if (items && items.length > 0) {
+          var resumenHtml = '<div class="checkout-resumen" style="background:#f0f8f9;border-radius:12px;padding:20px;margin-bottom:25px;border:1px solid #d0e8eb;">' +
+            '<h5 style="color:var(--primary);margin-bottom:15px;">Resumen de tu reserva</h5>';
+          var totalCheckout = 0;
+          for (var ci = 0; ci < items.length; ci++) {
+            var it = items[ci];
+            var subtotal = it.precio * it.cantidad;
+            totalCheckout += subtotal;
+            resumenHtml += '<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #e0e0e0;">' +
+              '<span>' + it.nombre + ' <strong>x' + it.cantidad + '</strong></span>' +
+              '<span>Bs. ' + subtotal.toFixed(2) + '</span>' +
+              '</div>';
+          }
+          resumenHtml += '<div style="display:flex;justify-content:space-between;padding:10px 0;font-weight:700;font-size:1.1rem;color:var(--primary);">' +
+            '<span>Total</span><span>Bs. ' + totalCheckout.toFixed(2) + '</span></div>';
+          resumenHtml += '</div>';
+
+          $('.form-section form').prepend(resumenHtml);
+
+          // Agregar campo oculto con los items
+          $('<input>').attr({ type: 'hidden', name: 'checkout_items', value: checkoutData }).appendTo('.form-section form');
+        }
+      } catch (e) {}
     }
   }
 

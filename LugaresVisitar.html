@@ -38,8 +38,8 @@
         <a href="imagenes/imagenes_centro/centro2.jpeg" data-lightbox="paquete1" data-title="Centro de La Paz">
           <img src="imagenes/imagenes_centro/centro2.jpeg" alt="Centro de La Paz" width="300" style="width:250px; border-radius:10px; box-shadow:0 5px 15px rgba(0,0,0,0.2);">
         </a>
-        <a href="imagenes/imagenes index/killikilli.jpg" data-lightbox="paquete1" data-title="Miradores de La Paz">
-          <img src="imagenes/imagenes index/killikilli.jpg" alt="Miradores de La Paz" width="300" style="width:250px; border-radius:10px; box-shadow:0 5px 15px rgba(0,0,0,0.2);">
+        <a href="imagenes/imagenes_index/killikilli.jpg" data-lightbox="paquete1" data-title="Miradores de La Paz">
+          <img src="imagenes/imagenes_index/killikilli.jpg" alt="Miradores de La Paz" width="300" style="width:250px; border-radius:10px; box-shadow:0 5px 15px rgba(0,0,0,0.2);">
         </a>
         <a href="imagenes/imagenes_centro/plaza murillo.jpg" data-lightbox="paquete1" data-title="Plaza Murillo">
           <img src="imagenes/imagenes_centro/plaza murillo.jpg" alt="Plaza Murillo" width="300" style="width:250px; border-radius:10px; box-shadow:0 5px 15px rgba(0,0,0,0.2);">
@@ -65,8 +65,19 @@
         <p><strong>No incluye:</strong> Alimentación, gastos personales, propinas.</p>
       </div>
 
-      <h3 style="margin-top:20px;">Realiza tu reserva</h3>
-      <button class="btn-reserva" onclick="location.href='contactos.html'">Hacer la reserva</button>
+      <h3 style="margin-top:20px;">Reserva este paquete</h3>
+      <div class="d-flex gap-2 flex-wrap">
+        <button class="btn-reserva btn-add-cart"
+          data-id="1"
+          data-nombre="Ruta de Miradores + Centro Histórico"
+          data-precio="150.00"
+          data-imagen="imagenes/imagenes_centro/centro2.jpeg">
+          Agregar al carrito
+        </button>
+        <button class="btn-reserva" onclick="location.href='contactos.html'" style="background:var(--accent);">
+          Reserva directa
+        </button>
+      </div>
     </div>
   </div>
 
@@ -104,8 +115,19 @@
         <p><strong>Recomendado:</strong> Llevar cámara fotográfica y ropa cómoda.</p>
       </div>
 
-      <h3 style="margin-top:20px;">Realiza tu reserva</h3>
-      <button class="btn-reserva" onclick="location.href='contactos.html'">Hacer la reserva</button>
+      <h3 style="margin-top:20px;">Reserva este paquete</h3>
+      <div class="d-flex gap-2 flex-wrap">
+        <button class="btn-reserva btn-add-cart"
+          data-id="2"
+          data-nombre="Experiencia Teleférico + Museos"
+          data-precio="120.00"
+          data-imagen="imagenes/imagenes_teleferico/teleferico_rojo.jpg">
+          Agregar al carrito
+        </button>
+        <button class="btn-reserva" onclick="location.href='contactos.html'" style="background:var(--accent);">
+          Reserva directa
+        </button>
+      </div>
     </div>
   </div>
 
@@ -143,10 +165,62 @@
         <p><strong>Recomendado:</strong> Llevar agua, protector solar, ropa cómoda y cámara.</p>
       </div>
 
-      <h3 style="margin-top:20px;">Realiza tu reserva</h3>
-      <button class="btn-reserva" onclick="location.href='contactos.html'">Hacer la reserva</button>
+      <h3 style="margin-top:20px;">Reserva este paquete</h3>
+      <div class="d-flex gap-2 flex-wrap">
+        <button class="btn-reserva btn-add-cart"
+          data-id="3"
+          data-nombre="Valle de la Luna"
+          data-precio="100.00"
+          data-imagen="imagenes/valle de luna.jpg">
+          Agregar al carrito
+        </button>
+        <button class="btn-reserva" onclick="location.href='contactos.html'" style="background:var(--accent);">
+          Reserva directa
+        </button>
+      </div>
     </div>
   </div>
+
+  <!-- STATS COUNTER -->
+  <section class="py-5" style="background:var(--dark);color:var(--white);">
+    <div class="container">
+      <div class="row text-center g-4">
+        <div class="col-6 col-md-3">
+          <div class="py-3">
+            <div class="display-5 fw-bold" style="color:var(--primary-light);">
+              <span class="counter-number contador-auto" data-objetivo="7">0</span>
+            </div>
+            <p class="mb-0 text-light-emphasis">Paquetes Turísticos</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="py-3">
+            <div class="display-5 fw-bold" style="color:var(--primary-light);">
+              <span class="counter-number contador-auto" data-objetivo="5">0</span>
+            </div>
+            <p class="mb-0 text-light-emphasis">Destinos Únicos</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="py-3">
+            <div class="display-5 fw-bold" style="color:var(--primary-light);">
+              <span class="counter-number contador-auto" data-objetivo="12">0</span>
+            </div>
+            <p class="mb-0 text-light-emphasis">Guías Expertos</p>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="py-3">
+            <div class="display-5 fw-bold" style="color:var(--primary-light);">
+              <span class="counter-number contador-auto" data-objetivo="500">0</span>
+              <span class="display-5 fw-bold" style="color:var(--primary-light);">+</span>
+            </div>
+            <p class="mb-0 text-light-emphasis">Viajeros Satisfechos</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- TABLA DATATABLES -->
   <div class="tabla-paquetes-section animar-entrada">

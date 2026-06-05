@@ -1,0 +1,39 @@
+version: '3.8'
+services:
+  db:
+    image: postgres:16
+    container_name: LAPAZURBANA
+    environment:
+      POSTGRES_PASSWORD: lapazurbana12345678
+      POSTGRES_DB: lapazurbana_travel
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+      - ./database/seeds.sql:/docker-entrypoint-initdb.d/02-seeds.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  web:
+    image: php:8.3-apache
+    container_name: LAPAZURBANA_WEB
+    ports:
+      - "8000:80"
+    volumes:
+      - .:/var/www/html
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: lapazurbana_travel
+      DB_USER: postgres
+      DB_PASS: lapazurbana12345678
+    depends_on:
+      db:
+        condition: service_healthy
+    command: >
+      bash -c "docker-php-ext-install pdo_pgsql pgsql
+      && a2enmod rewrite
+      && apache2-foreground"

@@ -45,8 +45,6 @@ a {
 /* ===== HERO SECTIONS ===== */
 .hero-centro,
 .hero-valle,
-.hero-sanfrancisco,
-.hero-killikilli,
 .hero-teleferico,
 .hero-miradores,
 .hero-museos {
@@ -66,12 +64,6 @@ a {
 }
 .hero-valle {
   background-image: url('imagenes/imagenes_valle_de_la_luna/valle de la luna 1.jpg');
-}
-.hero-sanfrancisco {
-  background-image: url('imagenes/imagenes_sanfrancisco/sanfrancisco_portada.jpg');
-}
-.hero-killikilli {
-  background-image: url('imagenes/imagenes_killikilli/killikilli_portada.jpg');
 }
 .hero-teleferico {
   background-image: url('imagenes/imagenes_teleferico/teleferico_portada.jpg');
