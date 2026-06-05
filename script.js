@@ -172,7 +172,7 @@ $(document).ready(function () {
         localStorage.removeItem('lapaz_carrito');
         $mensaje
           .addClass('success')
-          .html('<span>&#10003;</span> Reserva registrada con éxito. Nos pondremos en contacto pronto.')
+          .html('<span>&#10003;</span> Nos comunicaremos con usted, gracias por su reserva.')
           .fadeIn(500);
         $form[0].reset();
         if (window.carrito) {
@@ -626,6 +626,67 @@ $(document).ready(function () {
       e.preventDefault();
       carrito.mostrarToast('Completa todos los campos requeridos', 'error');
     }
+  });
+
+  // ============================================================
+  // JQUERY: Efectos hover (mouseenter / mouseleave)
+  // ============================================================
+  $('.paquete').on('mouseenter', function () {
+    var $header = $(this).find('.paquete-header');
+    $header.stop(true).animate({ paddingLeft: '40px' }, 200);
+  }).on('mouseleave', function () {
+    var $header = $(this).find('.paquete-header');
+    $header.stop(true).animate({ paddingLeft: '30px' }, 200);
+  });
+
+  // Efecto hover en imágenes del collage
+  $('.imagen-con-nombre').on('mouseenter', function () {
+    $(this).find('.nombre-lugar').stop(true).fadeIn(200);
+  }).on('mouseleave', function () {
+    $(this).find('.nombre-lugar').stop(true).fadeOut(200);
+  });
+
+  // ============================================================
+  // JQUERY: $.getJSON — cargar datos desde archivo JSON
+  // ============================================================
+  $.getJSON('data/paquetes.json', function (data) {
+    console.log('Paquetes cargados desde JSON:', data.length);
+
+    // while — estructura de control para procesar datos
+    var i = 0;
+    var nombres = '';
+    while (i < data.length) {
+      nombres += (i > 0 ? ', ' : '') + data[i].nombre;
+      i++;
+    }
+    console.log('Nombres (while loop):', nombres);
+
+    // switch — estructura de control para ejemplo
+    data.forEach(function (p) {
+      var categoria = p.categoria;
+      var tipo;
+      switch (categoria) {
+        case 'Miradores':
+        case 'Valle de la Luna':
+          tipo = 'Naturaleza';
+          break;
+        case 'Museos':
+        case 'Centro Histórico':
+          tipo = 'Cultura';
+          break;
+        default:
+          tipo = 'Aventura';
+      }
+      p.tipo = tipo;
+    });
+
+    // Mostrar tipos en consola
+    console.log('Tipos asignados (switch):',
+      data.map(function (p) { return p.nombre + ' → ' + p.tipo; }).join(' | '));
+
+    // (resumen JSON solo en consola — sección HTML oculta)
+  }).fail(function () {
+    console.log('JSON no disponible — usando datos locales');
   });
 
   // ============================================================

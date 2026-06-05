@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "nombre": "Ruta de Miradores + Centro Histórico",
+    "categoria": "Miradores",
+    "duracion": "1 día",
+    "precio": 150.00,
+    "disponibilidad": "Lun - Sáb",
+    "descripcion": "Recorre los miradores Killi Killi y Laikakota, luego camina por Plaza Murillo, Calle Jaén y Mercado de las Brujas."
+  },
+  {
+    "id": 2,
+    "nombre": "Teleférico + Ruta de Museos",
+    "categoria": "Museos",
+    "duracion": "4 horas",
+    "precio": 120.00,
+    "disponibilidad": "Lun - Dom",
+    "descripcion": "Sube al teleférico línea roja, visita la Iglesia San Francisco y recorre los museos del centro histórico."
+  },
+  {
+    "id": 3,
+    "nombre": "Valle de la Luna",
+    "categoria": "Valle de la Luna",
+    "duracion": "Medio día",
+    "precio": 100.00,
+    "disponibilidad": "Mar - Dom",
+    "descripcion": "Explora el paisaje lunar con senderos guiados, ideal para fotografía y naturaleza."
+  },
+  {
+    "id": 4,
+    "nombre": "City Tour Completo",
+    "categoria": "Centro Histórico",
+    "duracion": "2 días",
+    "precio": 450.00,
+    "disponibilidad": "Prev. reserva",
+    "descripcion": "Paquete de dos días que incluye miradores, museos, teleférico y Valle de la Luna con hospedaje."
+  },
+  {
+    "id": 5,
+    "nombre": "La Paz Nocturna",
+    "categoria": "Teleférico",
+    "duracion": "3 horas",
+    "precio": 200.00,
+    "disponibilidad": "Vie - Sáb",
+    "descripcion": "Recorrido nocturno en teleférico con cena incluida y vista de la ciudad iluminada."
+  }
+]

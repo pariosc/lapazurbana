@@ -9,7 +9,13 @@ from backend.routers import paquetes, reservas
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    await get_pool()
+    try:
+        await get_pool()
+        app.state.db_available = True
+        print("DB connected")
+    except Exception as e:
+        app.state.db_available = False
+        print(f"DB not available: {e}")
     yield
     await close_pool()
 

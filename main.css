@@ -568,6 +568,95 @@ img {
 }
 
 /* ==================================================================
+   IMÁGENES FLOTANTES (HTML: float)
+   ================================================================== */
+.img-float-left {
+  float: left;
+  margin: 0 20px 15px 0;
+  width: 260px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.img-float-right {
+  float: right;
+  margin: 0 0 15px 20px;
+  width: 260px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.descripcion-flotante {
+  margin-bottom: 20px;
+}
+
+.descripcion-flotante p {
+  text-align: justify;
+  line-height: 1.7;
+}
+
+.clearfix::after {
+  content: '';
+  display: table;
+  clear: both;
+}
+
+/* ==================================================================
+   LISTA ORDENADA (HTML: ol)
+   ================================================================== */
+.lista-itinerario {
+  list-style: none;
+  counter-reset: paso;
+  margin: 20px 0;
+  padding: 0;
+}
+
+.lista-itinerario li {
+  counter-increment: paso;
+  padding: 12px 15px 12px 50px;
+  margin-bottom: 8px;
+  background: #f0f8f9;
+  border-left: 4px solid var(--primary-light);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  position: relative;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.lista-itinerario li::before {
+  content: counter(paso);
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  background: var(--primary);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 0.85rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lista-itinerario li:hover {
+  background: var(--light);
+  transform: translateX(5px);
+}
+
+@media (max-width: 768px) {
+  .img-float-left,
+  .img-float-right {
+    float: none;
+    display: block;
+    width: 100%;
+    margin: 0 0 15px 0;
+  }
+}
+
+/* ==================================================================
    CARRITO DE RESERVAS - Cart Panel
    ================================================================== */
 
@@ -979,6 +1068,16 @@ img {
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
+}
+
+/* Badges auxiliares */
+.bg-primary-light {
+  background: var(--primary-light);
+  color: var(--white);
+}
+.bg-accent {
+  background: var(--accent);
+  color: var(--white);
 }
 
 /* ==================================================================
